@@ -1,0 +1,14 @@
+{
+  "native": {
+    "final_relative_l2_on_the_same_16": 0.01957063004374504,
+    "ms_per_step": 41.217545999984395,
+    "peak_memory_mib": 980.654296875,
+    "parameters": 7766273
+  },
+  "image_grid": {
+    "final_relative_l2_on_the_same_16": 0.02010347694158554,
+    "ms_per_step": 41.82565300004626,
+    "peak_memory_mib": 1048.423828125,
+    "parameters": 7766273
+  }
+}
