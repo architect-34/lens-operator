@@ -1,0 +1,23 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "batch": 16,
+  "precision": "bfloat16 autocast (FFTs in float32)",
+  "unet": {
+    "parameters": 7766273,
+    "gflop_per_image_layers": 6.04504064,
+    "gflop_per_image_ffts_estimated": 0.0,
+    "inference_ms_per_batch": 12.743398519999971,
+    "inference_peak_mib": 270.32177734375,
+    "training_ms_per_batch": 31.74522361000001,
+    "training_peak_mib": 950.01904296875
+  },
+  "fno": {
+    "parameters": 7957601,
+    "gflop_per_image_layers": 1.27041536,
+    "gflop_per_image_ffts_estimated": 0.2399249398132691,
+    "inference_ms_per_batch": 27.066655559999973,
+    "inference_peak_mib": 262.14990234375,
+    "training_ms_per_batch": 80.57943936000001,
+    "training_peak_mib": 1399.6845703125
+  }
+}
