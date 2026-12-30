@@ -1,0 +1,135 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "maps": 256,
+  "pixel_scale_arcsec": 0.06006811931729317,
+  "largest_deflection_arcsec": 3.5104393219985117,
+  "float64_max_difference_between_fft_sizes_arcsec": 6.661338147750939e-15,
+  "float32_max_error_arcsec": {
+    "3N-2 = 382, cpu": 2.921401649036426e-06,
+    "3N-2 = 382, cuda": 3.2186246339271918e-06,
+    "2N = 256, cpu": 1.3281456583413842e-06,
+    "2N = 256, cuda": 1.8834324300165406e-06
+  },
+  "gpu_cost": {
+    "3N-2 = 382, forward only, batch 16": {
+      "peak_allocated_mib": 47.2,
+      "peak_reserved_mib": 66.0,
+      "ms_per_batch": 2.341,
+      "ms_per_map": 0.1463
+    },
+    "3N-2 = 382, forward only, batch 32": {
+      "peak_allocated_mib": 94.5,
+      "peak_reserved_mib": 114.0,
+      "ms_per_batch": 2.721,
+      "ms_per_map": 0.085
+    },
+    "3N-2 = 382, forward only, batch 64": {
+      "peak_allocated_mib": 188.5,
+      "peak_reserved_mib": 204.0,
+      "ms_per_batch": 6.494,
+      "ms_per_map": 0.1015
+    },
+    "3N-2 = 382, forward only, batch 128": {
+      "peak_allocated_mib": 376.5,
+      "peak_reserved_mib": 384.0,
+      "ms_per_batch": 12.84,
+      "ms_per_map": 0.1003
+    },
+    "3N-2 = 382, forward only, batch 256": {
+      "peak_allocated_mib": 749.5,
+      "peak_reserved_mib": 884.0,
+      "ms_per_batch": 29.937,
+      "ms_per_map": 0.1169
+    },
+    "3N-2 = 382, with gradients, batch 16": {
+      "peak_allocated_mib": 58.3,
+      "peak_reserved_mib": 90.0,
+      "ms_per_batch": 3.456,
+      "ms_per_map": 0.216
+    },
+    "3N-2 = 382, with gradients, batch 32": {
+      "peak_allocated_mib": 116.0,
+      "peak_reserved_mib": 204.0,
+      "ms_per_batch": 6.433,
+      "ms_per_map": 0.201
+    },
+    "3N-2 = 382, with gradients, batch 64": {
+      "peak_allocated_mib": 232.0,
+      "peak_reserved_mib": 384.0,
+      "ms_per_batch": 15.045,
+      "ms_per_map": 0.2351
+    },
+    "3N-2 = 382, with gradients, batch 128": {
+      "peak_allocated_mib": 461.0,
+      "peak_reserved_mib": 816.0,
+      "ms_per_batch": 33.329,
+      "ms_per_map": 0.2604
+    },
+    "3N-2 = 382, with gradients, batch 256": {
+      "peak_allocated_mib": 922.5,
+      "peak_reserved_mib": 1512.0,
+      "ms_per_batch": 63.952,
+      "ms_per_map": 0.2498
+    },
+    "2N = 256, forward only, batch 16": {
+      "peak_allocated_mib": 22.8,
+      "peak_reserved_mib": 44.0,
+      "ms_per_batch": 1.433,
+      "ms_per_map": 0.0896
+    },
+    "2N = 256, forward only, batch 32": {
+      "peak_allocated_mib": 44.9,
+      "peak_reserved_mib": 62.0,
+      "ms_per_batch": 0.813,
+      "ms_per_map": 0.0254
+    },
+    "2N = 256, forward only, batch 64": {
+      "peak_allocated_mib": 89.1,
+      "peak_reserved_mib": 110.0,
+      "ms_per_batch": 1.082,
+      "ms_per_map": 0.0169
+    },
+    "2N = 256, forward only, batch 128": {
+      "peak_allocated_mib": 177.5,
+      "peak_reserved_mib": 190.0,
+      "ms_per_batch": 3.001,
+      "ms_per_map": 0.0234
+    },
+    "2N = 256, forward only, batch 256": {
+      "peak_allocated_mib": 354.2,
+      "peak_reserved_mib": 410.0,
+      "ms_per_batch": 6.191,
+      "ms_per_map": 0.0242
+    },
+    "2N = 256, with gradients, batch 16": {
+      "peak_allocated_mib": 28.3,
+      "peak_reserved_mib": 50.0,
+      "ms_per_batch": 3.034,
+      "ms_per_map": 0.1896
+    },
+    "2N = 256, with gradients, batch 32": {
+      "peak_allocated_mib": 56.1,
+      "peak_reserved_mib": 84.0,
+      "ms_per_batch": 3.048,
+      "ms_per_map": 0.0952
+    },
+    "2N = 256, with gradients, batch 64": {
+      "peak_allocated_mib": 112.1,
+      "peak_reserved_mib": 192.0,
+      "ms_per_batch": 3.051,
+      "ms_per_map": 0.0477
+    },
+    "2N = 256, with gradients, batch 128": {
+      "peak_allocated_mib": 224.3,
+      "peak_reserved_mib": 384.0,
+      "ms_per_batch": 7.45,
+      "ms_per_map": 0.0582
+    },
+    "2N = 256, with gradients, batch 256": {
+      "peak_allocated_mib": 448.5,
+      "peak_reserved_mib": 748.0,
+      "ms_per_batch": 15.99,
+      "ms_per_map": 0.0625
+    }
+  }
+}
