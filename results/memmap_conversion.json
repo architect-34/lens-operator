@@ -1,0 +1,30 @@
+{
+  "kappa_train": {
+    "source": "hkappa128hst_TNG100_rau_trainset.h5",
+    "dataset": "/kappa",
+    "source_dtype": "float32",
+    "shape": [
+      50000,
+      128,
+      128
+    ],
+    "min": 0.008296736516058445,
+    "max": 197.89675903320312,
+    "nonfinite": 0,
+    "seconds": 68.6
+  },
+  "sources_train": {
+    "source": "cosmos_23.5_128_augmented_denoised.h5",
+    "dataset": "/galaxies",
+    "source_dtype": "float32",
+    "shape": [
+      47955,
+      128,
+      128
+    ],
+    "min": 0.0,
+    "max": 1.0,
+    "nonfinite": 0,
+    "seconds": 30.2
+  }
+}
