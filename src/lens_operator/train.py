@@ -8,6 +8,7 @@ import torch
 
 from lens_operator.fno import FNO
 from lens_operator.inputs import network_input
+from lens_operator.loader import MemoryPairs
 from lens_operator.seed import seed_everything
 from lens_operator.unet import UNet
 
@@ -38,7 +39,7 @@ def make_optimiser(model: torch.nn.Module, lr: float, weight_decay: float) -> to
 
 def predict(model, data: dict, config: dict, index=slice(None)) -> torch.Tensor:
     device = next(model.parameters()).device
-    x = network_input(data["kappa"][index].to(device), data["source"][index].to(device),
+    x = network_input(data["kappa"][index].to(device, non_blocking=True), data["source"][index].to(device, non_blocking=True),
                       config["source_input"], config["log_mean"], config["log_std"]).to(memory_format=torch.channels_last)
     with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
         out = model(x)
@@ -55,21 +56,27 @@ def evaluate(model, data: dict, config: dict, batch: int = 64) -> torch.Tensor:
     return torch.cat(out).cpu()
 
 
-def fit(config: dict, train: dict, val: dict, device: str, checkpoint: Path | None = None,
+def fit(config: dict, train, val: dict, device: str, checkpoint: Path | None = None,
         stop_after: int | None = None, report_every: int = 10):
-    """Train for config["epochs"] epochs and return (model, history).
+    """Train for config["epochs"] epochs and return (model, history, full config).
+
+    train is a dict of tensors or a loader from lens_operator.loader.
 
     If the checkpoint exists, training continues from it and gives the same
     result as an uninterrupted run (up to GPU rounding). The last epoch is
     always used: there is no early stopping, so validation data picks nothing.
     """
     seed_everything(config["seed"])
-    log = train["kappa"].log()
+    if isinstance(train, dict):
+        train = MemoryPairs(train)
+    # Up to 4,000 maps are plenty for one mean and one standard deviation.
+    some = torch.randperm(len(train), generator=torch.Generator().manual_seed(0))[:4000].sort().values
+    log = train.batch(some)["kappa"].log()
     config = {**config, "log_mean": log.mean().item(), "log_std": log.std().item()}
     # Channels-last only makes steps faster.
     model = build(config).to(device, memory_format=torch.channels_last)
     optimiser = make_optimiser(model, config["lr"], config["weight_decay"])
-    count, batch = len(train["image"]), config["batch"]
+    count, batch = len(train), config["batch"]
     per_epoch = max(1, count // batch)
     total, warmup = config["epochs"] * per_epoch, max(1, config["epochs"] * per_epoch // 20)
     schedule = torch.optim.lr_scheduler.LambdaLR(optimiser, lambda s: min((s + 1) / warmup, 0.5 * (1 + math.cos(math.pi * min(1, s / total)))))
@@ -86,9 +93,8 @@ def fit(config: dict, train: dict, val: dict, device: str, checkpoint: Path | No
         # The order depends only on the seed and epoch, so resuming repeats it.
         order = torch.randperm(count, generator=torch.Generator().manual_seed(1000 * config["seed"] + epoch))
         running = 0.0
-        for step in range(per_epoch):
-            index = order[step * batch : (step + 1) * batch]
-            loss = relative_l2(predict(model, train, config, index), train["image"][index].to(device)).mean()
+        for data in train.batches(order[: per_epoch * batch].split(batch) if count >= batch else [order]):
+            loss = relative_l2(predict(model, data, config), data["image"].to(device, non_blocking=True)).mean()
             optimiser.zero_grad(set_to_none=True)
             loss.backward()
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
