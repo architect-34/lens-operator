@@ -1,0 +1,136 @@
+{
+  "sets": 3000,
+  "nonfinite_values": {
+    "kappa": 0,
+    "source": 0,
+    "observation": 0,
+    "psf": 0,
+    "psf_fwhm": 0,
+    "noise_rms": 0,
+    "kappa_fov": 0,
+    "source_fov": 0
+  },
+  "kappa_fov_arcsec": 7.688719272613525,
+  "source_fov_arcsec": 3.0,
+  "kappa_min_per_map": {
+    "min": 0.02209,
+    "p1": 0.03515,
+    "p16": 0.06224,
+    "median": 0.09871,
+    "p84": 0.15832,
+    "p99": 0.30991,
+    "max": 0.4123
+  },
+  "kappa_max_per_map": {
+    "min": 7.75092,
+    "p1": 10.78732,
+    "p16": 18.82402,
+    "median": 30.03632,
+    "p84": 46.67211,
+    "p99": 130.67394,
+    "max": 252.97212
+  },
+  "kappa_nonpositive_pixels": 0,
+  "source_min_per_map": {
+    "min": 0.0,
+    "p1": 0.0,
+    "p16": 0.0,
+    "median": 0.0,
+    "p84": 0.0,
+    "p99": 0.0,
+    "max": 0.0
+  },
+  "source_max_per_map": {
+    "min": 1.0,
+    "p1": 1.0,
+    "p16": 1.0,
+    "median": 1.0,
+    "p84": 1.0,
+    "p99": 1.0,
+    "max": 1.0
+  },
+  "observation_max_per_map": {
+    "min": 0.38187,
+    "p1": 0.49762,
+    "p16": 0.67713,
+    "median": 0.7894,
+    "p84": 0.89214,
+    "p99": 0.98562,
+    "max": 1.04412
+  },
+  "noise_rms": {
+    "min": 0.00101,
+    "p1": 0.00162,
+    "p16": 0.01107,
+    "median": 0.01845,
+    "p84": 0.02576,
+    "p99": 0.03127,
+    "max": 0.03411
+  },
+  "measured_corner_noise_over_noise_rms": {
+    "min": 0.88388,
+    "p1": 0.91845,
+    "p16": 0.96343,
+    "median": 0.99919,
+    "p84": 1.03505,
+    "p99": 1.0881,
+    "max": 1.13641
+  },
+  "corner_median_over_noise_rms": {
+    "min": -0.1358,
+    "p1": -0.09084,
+    "p16": -0.03883,
+    "median": -0.00058,
+    "p84": 0.03838,
+    "p99": 0.08629,
+    "max": 0.15098
+  },
+  "psf_sum": {
+    "min": 1.0,
+    "p1": 1.0,
+    "p16": 1.0,
+    "median": 1.0,
+    "p84": 1.0,
+    "p99": 1.0,
+    "max": 1.0
+  },
+  "psf_centroid_y": {
+    "min": 9.5,
+    "p1": 9.5,
+    "p16": 9.5,
+    "median": 9.5,
+    "p84": 9.5,
+    "p99": 9.5,
+    "max": 9.5
+  },
+  "psf_centroid_x": {
+    "min": 9.5,
+    "p1": 9.5,
+    "p16": 9.5,
+    "median": 9.5,
+    "p84": 9.5,
+    "p99": 9.5,
+    "max": 9.5
+  },
+  "psf_fwhm": {
+    "min": 0.06001,
+    "p1": 0.06104,
+    "p16": 0.07409,
+    "median": 0.10368,
+    "p84": 0.14235,
+    "p99": 0.20647,
+    "max": 0.26928
+  },
+  "distinct_psf_fwhm": 2999,
+  "einstein_radius_arcsec": {
+    "min": 0.2248,
+    "p1": 0.50463,
+    "p16": 1.22965,
+    "median": 1.74063,
+    "p84": 2.28071,
+    "p99": 2.60933,
+    "max": 2.73144
+  },
+  "distinct_kappa_up_to_flips_and_90deg": 2213,
+  "distinct_source_up_to_flips_and_90deg": 2706
+}
