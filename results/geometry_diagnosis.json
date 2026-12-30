@@ -1,0 +1,77 @@
+{
+  "nothing free": {
+    "parameters": {
+      "theta_scale": 1.0,
+      "alpha_scale": 1.0,
+      "source_shift_x_px": 0.0,
+      "source_shift_y_px": 0.0,
+      "image_shift_x_px": 0.0,
+      "image_shift_y_px": 0.0
+    },
+    "chi2_mean": 1.2072924109949428,
+    "chi2_median": 1.0531110536258805,
+    "chi2_max": 2.995180677415546,
+    "arc_chi2_median": 1.9818841470281294,
+    "arc_chi2_max": 21.135093844417913
+  },
+  "scales": {
+    "parameters": {
+      "theta_scale": 0.9999722949918322,
+      "alpha_scale": 1.0078672525307526,
+      "source_shift_x_px": 0.0,
+      "source_shift_y_px": 0.0,
+      "image_shift_x_px": 0.0,
+      "image_shift_y_px": 0.0
+    },
+    "chi2_mean": 0.9991908015948545,
+    "chi2_median": 0.9991693972946946,
+    "chi2_max": 1.0173923476650157,
+    "arc_chi2_median": 0.9975508656111612,
+    "arc_chi2_max": 1.3491637097254212
+  },
+  "source shift": {
+    "parameters": {
+      "theta_scale": 1.0,
+      "alpha_scale": 1.0,
+      "source_shift_x_px": -0.027423736471488772,
+      "source_shift_y_px": 0.022804687969483074,
+      "image_shift_x_px": 0.0,
+      "image_shift_y_px": 0.0
+    },
+    "chi2_mean": 1.2064063974815014,
+    "chi2_median": 1.054070385139294,
+    "chi2_max": 2.9210686953508236,
+    "arc_chi2_median": 1.9477120257014935,
+    "arc_chi2_max": 19.826747686743087
+  },
+  "image shift": {
+    "parameters": {
+      "theta_scale": 1.0,
+      "alpha_scale": 1.0,
+      "source_shift_x_px": 0.0,
+      "source_shift_y_px": 0.0,
+      "image_shift_x_px": 0.03423086492081282,
+      "image_shift_y_px": -0.020865840668353515
+    },
+    "chi2_mean": 1.2037704120130246,
+    "chi2_median": 1.0558921926144662,
+    "chi2_max": 2.952412309950897,
+    "arc_chi2_median": 1.9535022697296798,
+    "arc_chi2_max": 16.972962044226165
+  },
+  "all": {
+    "parameters": {
+      "theta_scale": 0.9999657862249783,
+      "alpha_scale": 1.0078580635530066,
+      "source_shift_x_px": -0.000594260362643181,
+      "source_shift_y_px": 0.000499639401760989,
+      "image_shift_x_px": 0.0004402315307236823,
+      "image_shift_y_px": -0.000266657802869336
+    },
+    "chi2_mean": 0.999189197664105,
+    "chi2_median": 0.9991564838962272,
+    "chi2_max": 1.0173949705967176,
+    "arc_chi2_median": 0.9974588605550698,
+    "arc_chi2_max": 1.3489137379950273
+  }
+}
