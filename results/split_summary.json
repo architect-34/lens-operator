@@ -1,0 +1,55 @@
+{
+  "tolerance": 0.001,
+  "kappa": {
+    "maps": 50000,
+    "distinct": 2215,
+    "test_maps_also_in_training_file": 1923,
+    "distinct_in_test": 465,
+    "largest_test_group": 25,
+    "matched_pairs_checked": 200,
+    "matched_worst_pixel_difference": 9.436157842311886e-05,
+    "matched_smallest_overlap_pixels": 13340,
+    "unmatched_best_pixel_difference": 0.16001147415867603,
+    "dropped_as_leaked": 8436,
+    "dropped_distinct": 287,
+    "dropped_window_off_map": 128,
+    "kept": {
+      "train": {
+        "maps": 35867,
+        "distinct": 1717
+      },
+      "val": {
+        "maps": 4088,
+        "distinct": 191
+      },
+      "large": {
+        "maps": 1481,
+        "distinct": 579
+      }
+    }
+  },
+  "sources": {
+    "maps": 47955,
+    "distinct": 47882,
+    "test_maps_also_in_training_file": 3000,
+    "distinct_in_test": 2705,
+    "largest_test_group": 3,
+    "matched_pairs_checked": 200,
+    "matched_worst_pixel_difference": 1.5705301029921148e-07,
+    "matched_smallest_overlap_pixels": 16384,
+    "unmatched_best_pixel_difference": 0.10469327887739496,
+    "dropped_as_leaked": 2715,
+    "dropped_distinct": 2705,
+    "dropped_window_off_map": 30,
+    "kept": {
+      "train": {
+        "maps": 40692,
+        "distinct": 40632
+      },
+      "val": {
+        "maps": 4518,
+        "distinct": 4515
+      }
+    }
+  }
+}

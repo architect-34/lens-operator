@@ -1,0 +1,172 @@
+{
+  "kappa": {
+    "train": 50000,
+    "window_fits_train": 49863,
+    "window_fits_test": 2990,
+    "nearest_log10_bins_start": -9,
+    "nearest_log10_bin_width": 0.5,
+    "train_nearest_histogram": [
+      15654,
+      23542,
+      23,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "test_to_train_nearest_histogram": [
+      0,
+      13,
+      219,
+      1186,
+      498,
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      178,
+      885,
+      14,
+      0,
+      0,
+      0
+    ],
+    "by_tolerance": {
+      "1e-06": {
+        "train_groups": 2221,
+        "largest": 180,
+        "median_size": 20.0,
+        "test_maps_matching_train": 1922
+      },
+      "1e-05": {
+        "train_groups": 2221,
+        "largest": 180,
+        "median_size": 20.0,
+        "test_maps_matching_train": 1923
+      },
+      "0.0001": {
+        "train_groups": 2221,
+        "largest": 180,
+        "median_size": 20.0,
+        "test_maps_matching_train": 1923
+      },
+      "0.001": {
+        "train_groups": 2215,
+        "largest": 180,
+        "median_size": 20.0,
+        "test_maps_matching_train": 1923
+      },
+      "0.002": {
+        "train_groups": 2206,
+        "largest": 200,
+        "median_size": 20.0,
+        "test_maps_matching_train": 1923
+      },
+      "0.004": {
+        "train_groups": 1622,
+        "largest": 640,
+        "median_size": 20.0,
+        "test_maps_matching_train": 2356
+      }
+    }
+  },
+  "sources": {
+    "train": 47955,
+    "window_fits_train": 47925,
+    "window_fits_test": 3000,
+    "nearest_log10_bins_start": -9,
+    "nearest_log10_bin_width": 0.5,
+    "train_nearest_histogram": [
+      0,
+      0,
+      24,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      16,
+      82,
+      8,
+      12558,
+      33616,
+      1635,
+      0,
+      0,
+      0
+    ],
+    "test_to_train_nearest_histogram": [
+      0,
+      4,
+      1638,
+      1350,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "by_tolerance": {
+      "1e-06": {
+        "train_groups": 47935,
+        "largest": 2,
+        "median_size": 1.0,
+        "test_maps_matching_train": 3000
+      },
+      "1e-05": {
+        "train_groups": 47935,
+        "largest": 2,
+        "median_size": 1.0,
+        "test_maps_matching_train": 3000
+      },
+      "0.0001": {
+        "train_groups": 47927,
+        "largest": 2,
+        "median_size": 1.0,
+        "test_maps_matching_train": 3000
+      },
+      "0.001": {
+        "train_groups": 47882,
+        "largest": 2,
+        "median_size": 1.0,
+        "test_maps_matching_train": 3000
+      },
+      "0.002": {
+        "train_groups": 47573,
+        "largest": 3,
+        "median_size": 1.0,
+        "test_maps_matching_train": 3000
+      },
+      "0.004": {
+        "train_groups": 29004,
+        "largest": 13146,
+        "median_size": 1.0,
+        "test_maps_matching_train": 3000
+      }
+    }
+  }
+}
