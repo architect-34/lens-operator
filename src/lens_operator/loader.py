@@ -58,8 +58,7 @@ class DiskPairs:
                 # Unlike a memory map, preadv lets other threads run while it waits.
                 if os.preadv(self.files[k], [maps[place].data.cast("B")], self.offset[k] + int(row) * size) != size:
                     raise OSError(f"short read of {k} row {row}")
-            # Not pinned: two long runs under WSL died with "CUDA error: unknown
-            # error" while these threads were pinning memory, and it saves little.
+            # Not pinned: it saves little time and WSL limits pinned memory.
             out[k] = torch.from_numpy(maps)
         return out
 
