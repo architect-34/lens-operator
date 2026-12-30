@@ -1,0 +1,95 @@
+"""Small resumable training loop shared by all models."""
+
+import math
+import time
+from pathlib import Path
+
+import torch
+
+from lens_operator.inputs import network_input
+from lens_operator.seed import seed_everything
+from lens_operator.unet import UNet
+
+
+def relative_l2(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
+    """||prediction - target|| / ||target|| for each image."""
+    return (prediction - target).flatten(1).norm(dim=1) / target.flatten(1).norm(dim=1)
+
+
+def build(config: dict) -> torch.nn.Module:
+    if config["model"] == "unet":
+        return UNet(width=config["width"], levels=config["levels"])
+    raise ValueError(config["model"])
+
+
+def predict(model, data: dict, config: dict, index=slice(None)) -> torch.Tensor:
+    device = next(model.parameters()).device
+    x = network_input(data["kappa"][index].to(device), data["source"][index].to(device),
+                      config["source_input"], config["log_mean"], config["log_std"]).to(memory_format=torch.channels_last)
+    with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+        out = model(x)
+    return out.float()
+
+
+@torch.no_grad()
+def evaluate(model, data: dict, config: dict, batch: int = 64) -> torch.Tensor:
+    model.eval()
+    device = next(model.parameters()).device
+    out = [relative_l2(predict(model, data, config, slice(i, i + batch)), data["image"][i : i + batch].to(device))
+           for i in range(0, len(data["image"]), batch)]
+    model.train()
+    return torch.cat(out).cpu()
+
+
+def fit(config: dict, train: dict, val: dict, device: str, checkpoint: Path | None = None,
+        stop_after: int | None = None, report_every: int = 10):
+    """Train for config["epochs"] epochs and return (model, history).
+
+    If the checkpoint exists, training continues from it and gives the same
+    result as an uninterrupted run (up to GPU rounding). The last epoch is
+    always used: there is no early stopping, so validation data picks nothing.
+    """
+    seed_everything(config["seed"])
+    log = train["kappa"].log()
+    config = {**config, "log_mean": log.mean().item(), "log_std": log.std().item()}
+    # Channels-last and the fused optimiser only make steps faster.
+    model = build(config).to(device, memory_format=torch.channels_last)
+    optimiser = torch.optim.AdamW(model.parameters(), lr=config["lr"], weight_decay=config["weight_decay"], fused=True)
+    count, batch = len(train["image"]), config["batch"]
+    per_epoch = max(1, count // batch)
+    total, warmup = config["epochs"] * per_epoch, max(1, config["epochs"] * per_epoch // 20)
+    schedule = torch.optim.lr_scheduler.LambdaLR(optimiser, lambda s: min((s + 1) / warmup, 0.5 * (1 + math.cos(math.pi * min(1, s / total)))))
+    history, first = [], 0
+    if checkpoint and checkpoint.exists():
+        state = torch.load(checkpoint, map_location=device, weights_only=True)
+        if state["config"] != config:
+            raise SystemExit(f"{checkpoint} was made with a different configuration")
+        model.load_state_dict(state["model"]), optimiser.load_state_dict(state["optimiser"]), schedule.load_state_dict(state["schedule"])
+        history, first = state["history"], state["epoch"]
+
+    for epoch in range(first, min(config["epochs"], stop_after or config["epochs"])):
+        start = time.perf_counter()
+        # The order depends only on the seed and epoch, so resuming repeats it.
+        order = torch.randperm(count, generator=torch.Generator().manual_seed(1000 * config["seed"] + epoch))
+        running = 0.0
+        for step in range(per_epoch):
+            index = order[step * batch : (step + 1) * batch]
+            loss = relative_l2(predict(model, train, config, index), train["image"][index].to(device)).mean()
+            optimiser.zero_grad(set_to_none=True)
+            loss.backward()
+            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+            optimiser.step()
+            schedule.step()
+            running += loss.detach()
+        entry = {"epoch": epoch + 1, "train": float(running) / per_epoch, "seconds": time.perf_counter() - start}
+        if (epoch + 1) % report_every == 0 or epoch + 1 == config["epochs"]:
+            entry["val"] = evaluate(model, val, config).mean().item()
+            print({k: round(v, 4) for k, v in entry.items()}, flush=True)
+            if checkpoint:
+                state = {"config": config, "model": model.state_dict(), "optimiser": optimiser.state_dict(),
+                         "schedule": schedule.state_dict(), "history": history + [entry], "epoch": epoch + 1}
+                checkpoint.parent.mkdir(parents=True, exist_ok=True)
+                torch.save(state, checkpoint.with_suffix(".tmp"))
+                checkpoint.with_suffix(".tmp").replace(checkpoint)
+        history.append(entry)
+    return model, history, config
