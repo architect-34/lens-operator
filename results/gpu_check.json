@@ -1,0 +1,19 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "gpu_memory_gib": 7.96,
+  "gpu_architecture": "sm_120",
+  "build_architectures": [
+    "sm_75",
+    "sm_80",
+    "sm_86",
+    "sm_90",
+    "sm_100",
+    "sm_120"
+  ],
+  "torch": "2.16.0+cu132",
+  "cuda": "13.2",
+  "python": "3.12.3",
+  "fft_relative_error_vs_cpu": 3.045640255550097e-07,
+  "gradient_relative_error_vs_cpu": 7.745597372377233e-07,
+  "passed": true
+}
