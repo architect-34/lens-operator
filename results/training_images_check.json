@@ -1,0 +1,50 @@
+{
+  "train": {
+    "images": 35736,
+    "relative_l2_vs_64_rays_float64_cpu": {
+      "median": 0.0005572964764675736,
+      "max": 0.00372643472864719
+    },
+    "einstein_radius_min_median_max": [
+      0.08966400474309921,
+      1.2603181600570679,
+      2.199967861175537
+    ],
+    "images_with_radius_below_0.25": 279,
+    "images_with_radius_below_0.5": 1345
+  },
+  "val": {
+    "images": 4076,
+    "relative_l2_vs_64_rays_float64_cpu": {
+      "median": 0.0005369434768268131,
+      "max": 0.0029700413721150333
+    },
+    "einstein_radius_min_median_max": [
+      0.10166941583156586,
+      1.2721097469329834,
+      2.199445962905884
+    ],
+    "images_with_radius_below_0.25": 42,
+    "images_with_radius_below_0.5": 160
+  },
+  "large": {
+    "images": 1298,
+    "relative_l2_vs_64_rays_float64_cpu": {
+      "median": 0.0006669997400794595,
+      "max": 0.0036591346359183628
+    },
+    "einstein_radius_min_median_max": [
+      2.2002291679382324,
+      2.2679600715637207,
+      2.5548059940338135
+    ],
+    "images_with_radius_below_0.25": 0,
+    "images_with_radius_below_0.5": 0
+  },
+  "shared_groups": {
+    "train and val, mass": 0,
+    "train and val, galaxies": 0,
+    "train and large, galaxies": 0,
+    "train and large, mass (same halo, rescaled)": 519
+  }
+}

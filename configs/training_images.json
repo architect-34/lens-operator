@@ -1,0 +1,9 @@
+{
+  "seed": 0,
+  "rays_per_pixel": 16,
+  "psf_fwhm_arcsec": 0.1,
+  "psf_pixels": 21,
+  "min_peak_brightness": 0.2,
+  "edge_border_pixels": 2,
+  "max_edge_to_peak": 0.05
+}

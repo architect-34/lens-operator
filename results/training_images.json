@@ -1,0 +1,50 @@
+{
+  "config": {
+    "seed": 0,
+    "rays_per_pixel": 16,
+    "psf_fwhm_arcsec": 0.1,
+    "psf_pixels": 21,
+    "min_peak_brightness": 0.2,
+    "edge_border_pixels": 2,
+    "max_edge_to_peak": 0.05
+  },
+  "kappa_fov": 7.688719272613525,
+  "source_fov": 3.0,
+  "psf_fwhm_pixels": 1.6647766092322245,
+  "train": {
+    "pairs": 35867,
+    "rejected_faint": 0,
+    "rejected_cut_by_edge": 131,
+    "rejected_both": 0,
+    "kept": 35736,
+    "distinct_mass_maps_kept": 1717,
+    "peak_median": 0.7786613702774048,
+    "flux_median": 259.459716796875,
+    "nonfinite": 0,
+    "seconds": 46.2
+  },
+  "val": {
+    "pairs": 4088,
+    "rejected_faint": 0,
+    "rejected_cut_by_edge": 12,
+    "rejected_both": 0,
+    "kept": 4076,
+    "distinct_mass_maps_kept": 191,
+    "peak_median": 0.7792837619781494,
+    "flux_median": 259.848388671875,
+    "nonfinite": 0,
+    "seconds": 8.2
+  },
+  "large": {
+    "pairs": 1481,
+    "rejected_faint": 0,
+    "rejected_cut_by_edge": 183,
+    "rejected_both": 0,
+    "kept": 1298,
+    "distinct_mass_maps_kept": 571,
+    "peak_median": 0.804794430732727,
+    "flux_median": 476.55450439453125,
+    "nonfinite": 0,
+    "seconds": 3.5
+  }
+}
