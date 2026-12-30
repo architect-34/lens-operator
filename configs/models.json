@@ -1,0 +1,4 @@
+{
+  "unet": {"model": "unet", "width": 32, "levels": 4},
+  "fno": {"model": "fno", "width": 32, "modes": 22, "layers": 4, "padding": 32}
+}

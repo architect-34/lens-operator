@@ -6,6 +6,7 @@ from pathlib import Path
 
 import torch
 
+from lens_operator.fno import FNO
 from lens_operator.inputs import network_input
 from lens_operator.seed import seed_everything
 from lens_operator.unet import UNet
@@ -19,7 +20,20 @@ def relative_l2(prediction: torch.Tensor, target: torch.Tensor) -> torch.Tensor:
 def build(config: dict) -> torch.nn.Module:
     if config["model"] == "unet":
         return UNet(width=config["width"], levels=config["levels"])
+    if config["model"] == "fno":
+        return FNO(width=config["width"], modes=config["modes"], layers=config["layers"], padding=config["padding"])
     raise ValueError(config["model"])
+
+
+def count_parameters(model: torch.nn.Module) -> int:
+    """Real numbers in the model: a complex weight counts as two."""
+    return sum(p.numel() * (2 if p.is_complex() else 1) for p in model.parameters())
+
+
+def make_optimiser(model: torch.nn.Module, lr: float, weight_decay: float) -> torch.optim.AdamW:
+    """AdamW, in its faster fused form where PyTorch allows it (not for complex weights)."""
+    fused = not any(p.is_complex() for p in model.parameters())
+    return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay, fused=fused)
 
 
 def predict(model, data: dict, config: dict, index=slice(None)) -> torch.Tensor:
@@ -52,9 +66,9 @@ def fit(config: dict, train: dict, val: dict, device: str, checkpoint: Path | No
     seed_everything(config["seed"])
     log = train["kappa"].log()
     config = {**config, "log_mean": log.mean().item(), "log_std": log.std().item()}
-    # Channels-last and the fused optimiser only make steps faster.
+    # Channels-last only makes steps faster.
     model = build(config).to(device, memory_format=torch.channels_last)
-    optimiser = torch.optim.AdamW(model.parameters(), lr=config["lr"], weight_decay=config["weight_decay"], fused=True)
+    optimiser = make_optimiser(model, config["lr"], config["weight_decay"])
     count, batch = len(train["image"]), config["batch"]
     per_epoch = max(1, count // batch)
     total, warmup = config["epochs"] * per_epoch, max(1, config["epochs"] * per_epoch // 20)
