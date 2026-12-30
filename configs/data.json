@@ -1,0 +1,25 @@
+{
+  "record": "https://zenodo.org/records/6555463",
+  "license": "CC BY 4.0",
+  "base_url": "https://zenodo.org/api/records/6555463/files",
+  "files": {
+    "test_sets": {
+      "name": "final_results_likelihood_ewc_optim_lr1e-6_lam2e5.h5",
+      "size": 3285079591,
+      "md5": "78a99663f93621c1174fd2a9794a89e9",
+      "use": "ray-tracer validation and final testing only; never training, tuning or early stopping"
+    },
+    "kappa_train": {
+      "name": "hkappa128hst_TNG100_rau_trainset.h5",
+      "size": 2951883859,
+      "md5": "496e23a11b476e6724f97248250e1bed",
+      "use": "training and validation mass maps"
+    },
+    "sources_train": {
+      "name": "cosmos_23.5_128_augmented_denoised.h5",
+      "size": 3142780928,
+      "md5": "1691a1748f3432c354013b107ea1934c",
+      "use": "training and validation source galaxies"
+    }
+  }
+}
