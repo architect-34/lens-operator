@@ -1,0 +1,43 @@
+{
+  "nearest_neighbour_rms_log_difference_percentiles": {
+    "0": 0.0,
+    "5": 0.0,
+    "10": 0.0,
+    "25": 0.0,
+    "50": 0.001945262439889395,
+    "75": 0.01010477690673107,
+    "90": 0.01630672415432575,
+    "95": 0.02033339500877558,
+    "100": 0.04965186145451054
+  },
+  "tolerance_1e-06": {
+    "groups": 2209,
+    "largest_group": 5,
+    "median_group": 1.0
+  },
+  "tolerance_1e-05": {
+    "groups": 2209,
+    "largest_group": 5,
+    "median_group": 1.0
+  },
+  "tolerance_0.0001": {
+    "groups": 2209,
+    "largest_group": 5,
+    "median_group": 1.0
+  },
+  "tolerance_0.001": {
+    "groups": 2208,
+    "largest_group": 5,
+    "median_group": 1.0
+  },
+  "tolerance_0.003": {
+    "groups": 2126,
+    "largest_group": 6,
+    "median_group": 1.0
+  },
+  "tolerance_0.01": {
+    "groups": 1480,
+    "largest_group": 20,
+    "median_group": 1.0
+  }
+}
