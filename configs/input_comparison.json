@@ -1,0 +1,12 @@
+{
+  "model": "unet",
+  "width": 32,
+  "levels": 4,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "batch": 16,
+  "epochs": 60,
+  "train_pairs": 2000,
+  "val_pairs": 1000,
+  "seeds": [0, 1, 2]
+}
