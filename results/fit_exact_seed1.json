@@ -1,0 +1,86 @@
+{
+  "model": "exact",
+  "seed": 1,
+  "lenses": 300,
+  "config": {
+    "seed": 0,
+    "lenses": 300,
+    "einstein_radius_range_arcsec": [
+      1.0,
+      2.0
+    ],
+    "axis_ratio_range": [
+      0.5,
+      1.0
+    ],
+    "start_radii_arcsec": [
+      0.5,
+      2.6,
+      22
+    ],
+    "start_ellipticities": [
+      0.15,
+      0.3
+    ],
+    "start_directions": 6,
+    "starts_kept": 3,
+    "difference_step": 0.005,
+    "max_iterations": 40,
+    "limits_radius": [
+      0.2,
+      3.2
+    ],
+    "limit_ellipticity": 0.6,
+    "converged_below": 0.01,
+    "pass": {
+      "max_mean_pull_in_standard_errors": 3.0,
+      "pull_sd_range": [
+        0.85,
+        1.15
+      ],
+      "min_converged_fraction": 0.99,
+      "max_fraction_beyond_5_sigma": 0.01
+    }
+  },
+  "seconds": 235.1,
+  "converged_fraction": 1.0,
+  "fraction_beyond_5_sigma": 0.0,
+  "reduced_chi2_mean": 0.9998298974064583,
+  "parameters": {
+    "einstein_radius": {
+      "mean_pull": 0.027362610156641126,
+      "mean_pull_standard_error": 0.060206781995034556,
+      "pull_sd": 1.0428120537562295,
+      "largest_pull": 3.6344046117253503,
+      "median_uncertainty": 0.0004086919354359944,
+      "median_absolute_error": 0.0002525181392699638
+    },
+    "e1": {
+      "mean_pull": 0.010470989408066018,
+      "mean_pull_standard_error": 0.05613197089883161,
+      "pull_sd": 0.9722342552575401,
+      "largest_pull": 3.2332334045844004,
+      "median_uncertainty": 0.000635614567210024,
+      "median_absolute_error": 0.00039348813807508435
+    },
+    "e2": {
+      "mean_pull": -0.08454676091675256,
+      "mean_pull_standard_error": 0.05638621837885723,
+      "pull_sd": 0.9766379507885475,
+      "largest_pull": 2.754470830430548,
+      "median_uncertainty": 0.0006142379384134456,
+      "median_absolute_error": 0.0003261812946286965
+    }
+  },
+  "checks": {
+    "converged": true,
+    "few_outliers": true,
+    "einstein_radius_centred": true,
+    "einstein_radius_spread": true,
+    "e1_centred": true,
+    "e1_spread": true,
+    "e2_centred": true,
+    "e2_spread": true
+  },
+  "passed": true
+}

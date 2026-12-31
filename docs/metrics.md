@@ -120,9 +120,15 @@ Settings are in `configs/fitting.json`, fixed before the run.
   There is no external shear. All of this makes the test easier than a real fit.
 - Truth, exact fit and network fit all use the same map-drawing function, so
   the mass missing outside the map is missing everywhere and causes no bias.
-- Method: least squares (Levenberg-Marquardt). It starts from round lenses at
-  the three best of 43 radii and never sees the true values. Slopes are finite
-  differences for every model, so no model gets special treatment.
+- Method: least squares (Levenberg-Marquardt). It tries 286 starting lenses (22
+  radii, each round and with two ellipticities in six directions), fits from the
+  three best and never sees the true values. Slopes are finite differences for
+  every model, so no model gets special treatment.
+- Change after the first run: the fit first started from round lenses only and
+  failed the check below. 6 of 300 elongated lenses were trapped in wrong
+  solutions with a visibly bad chi2. Elongated starts were added; the pass rules
+  were not changed. A second set of 300 lenses (seed 1), not used to find the
+  problem, checks the repaired fit.
 - Pull = (fitted - true) / estimated uncertainty. If the exact fit works, pulls
   have mean 0 and spread 1.
 - The exact fit must pass before any network fit is judged. For each of the

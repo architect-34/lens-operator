@@ -12,7 +12,7 @@ from lens_operator.profiles import elliptical_isothermal
 CONFIG = json.loads((Path(__file__).resolve().parents[1] / "configs" / "fitting.json").read_text())
 
 
-def toy(p):
+def toy(p, rows=None):
     """A cheap stand-in for lensing: a ring whose radius and shape follow the parameters."""
     axis = torch.linspace(-3, 3, 48, dtype=torch.float64)
     y, x = torch.meshgrid(axis, axis, indexing="ij")
@@ -30,7 +30,7 @@ def test_parameters_draw_the_intended_map():
 
 def test_fit_recovers_truth_without_noise():
     truth = torch.tensor([[1.2, 0.2, -0.1], [1.8, -0.05, 0.25], [1.5, 0.0, 0.0]], dtype=torch.float64)
-    out = blind_fit(toy, toy(truth), torch.full((3,), 0.01, dtype=torch.float64), CONFIG)
+    out = blind_fit(toy, toy(truth), torch.full((3,), 0.01, dtype=torch.float64), CONFIG, draw=lambda p: p)
     assert out["converged"].all()
     assert torch.allclose(out["parameters"], truth, atol=1e-4)
 
@@ -39,7 +39,7 @@ def test_uncertainties_match_the_scatter():
     g = torch.Generator().manual_seed(0)
     truth = torch.tensor([[1.4, 0.15, 0.1]], dtype=torch.float64).expand(400, 3)
     data = toy(truth) + 0.05 * torch.randn(400, 48, 48, dtype=torch.float64, generator=g)
-    out = blind_fit(toy, data, torch.full((400,), 0.05, dtype=torch.float64), CONFIG)
+    out = blind_fit(toy, data, torch.full((400,), 0.05, dtype=torch.float64), CONFIG, draw=lambda p: p)
     pull = (out["parameters"] - truth) / out["covariance"].diagonal(dim1=1, dim2=2).sqrt()
     assert out["converged"].all()
     assert pull.mean(0).abs().max() < 0.2 and (pull.std(0) - 1).abs().max() < 0.12

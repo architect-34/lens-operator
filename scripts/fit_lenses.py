@@ -1,8 +1,9 @@
 """Fit mock lenses. Design: docs/metrics.md.
 
-    python scripts/fit_lenses.py exact
+    python scripts/fit_lenses.py exact SEED
 
-Writes results/fit_<model>.npz (every fit) and .json (the pass or fail check).
+Seed 0 is the set used for every model; seed 1 is a second check of the fit.
+Writes results/fit_<model>_seed<seed>.npz (every fit) and .json (pass or fail).
 """
 
 import json
@@ -23,15 +24,15 @@ CONFIG = json.loads((ROOT / "configs" / "fitting.json").read_text())
 NAMES, BATCH = ("einstein_radius", "e1", "e2"), 100
 
 
-def mock_data() -> dict[str, torch.Tensor]:
+def mock_data(seed: int = CONFIG["seed"]) -> dict[str, torch.Tensor]:
     """The same lenses, galaxies and noise every time, whatever model is fitted."""
-    rng, count = np.random.default_rng(CONFIG["seed"]), CONFIG["lenses"]
+    rng, count = np.random.default_rng(seed), CONFIG["lenses"]
     truth = to_parameters(*(torch.from_numpy(rng.uniform(*r, count)) for r in (CONFIG["einstein_radius_range_arcsec"], CONFIG["axis_ratio_range"], (0, np.pi))))
     galaxies = np.load(ROOT / "data" / "sources_train.npy", mmap_mode="r")
     pick = rng.choice(np.load(ROOT / "results" / "split.npz")["sources_val"], count, replace=False)
     source = torch.from_numpy(np.stack([galaxies[i] for i in pick]))
     noise = torch.from_numpy(rng.choice(load()["noise_rms"].numpy(), count)).double()
-    clean = torch.cat([exact(source[i : i + BATCH].cuda())(truth[i : i + BATCH].cuda()).cpu() for i in range(0, count, BATCH)])
+    clean = torch.cat([exact(source[i : i + BATCH].cuda())(draw_map(truth[i : i + BATCH].cuda())).cpu() for i in range(0, count, BATCH)])
     data = clean + noise[:, None, None].float() * torch.from_numpy(rng.standard_normal(clean.shape).astype(np.float32))
     return {"truth": truth, "source": source, "noise": noise, "image": data}
 
@@ -39,7 +40,7 @@ def mock_data() -> dict[str, torch.Tensor]:
 def exact(source: torch.Tensor):
     size, k = IMAGES["psf_pixels"], round(IMAGES["rays_per_pixel"] ** 0.5)
     psf = gaussian_psf(IMAGES["psf_fwhm_arcsec"], KAPPA_FOV / 128, size).to(source.device).expand(len(source), -1, -1)
-    return lambda p: blur(lens(draw_map(p), source, KAPPA_FOV, SOURCE_FOV, supersample=k), psf, size // 2)
+    return lambda kappa, rows=slice(None): blur(lens(kappa, source[rows], KAPPA_FOV, SOURCE_FOV, supersample=k), psf[: len(kappa)], size // 2)
 
 
 @torch.no_grad()
@@ -53,9 +54,10 @@ def run(make_model, mock: dict) -> dict[str, np.ndarray]:
 
 @torch.no_grad()
 def main() -> None:
-    if sys.argv[1:] != ["exact"]:
+    name, seed = sys.argv[1], int(sys.argv[2])
+    if name != "exact":
         raise SystemExit("only the exact ray tracer is available so far")
-    mock = mock_data()
+    mock = mock_data(seed)
     start = time.perf_counter()
     out = run(exact, mock)
     seconds = time.perf_counter() - start
@@ -64,20 +66,20 @@ def main() -> None:
     count, limits = len(pull), CONFIG["pass"]
     checks = {"converged": bool(out["converged"].mean() >= limits["min_converged_fraction"]),
               "few_outliers": bool((np.abs(pull) > 5).any(1).mean() <= limits["max_fraction_beyond_5_sigma"])}
-    report = {"lenses": count, "config": CONFIG, "seconds": round(seconds, 1), "converged_fraction": float(out["converged"].mean()),
+    report = {"model": name, "seed": seed, "lenses": count, "config": CONFIG, "seconds": round(seconds, 1), "converged_fraction": float(out["converged"].mean()),
               "fraction_beyond_5_sigma": float((np.abs(pull) > 5).any(1).mean()), "reduced_chi2_mean": float((out["chi2"] / (128**2 - 3)).mean()),
               "parameters": {}, "checks": checks}
     low, high = limits["pull_sd_range"]
-    for i, name in enumerate(NAMES):
+    for i, parameter in enumerate(NAMES):
         error = pull[:, i].std(ddof=1) / count**0.5
-        report["parameters"][name] = {"mean_pull": float(pull[:, i].mean()), "mean_pull_standard_error": float(error), "pull_sd": float(pull[:, i].std(ddof=1)),
+        report["parameters"][parameter] = {"mean_pull": float(pull[:, i].mean()), "mean_pull_standard_error": float(error), "pull_sd": float(pull[:, i].std(ddof=1)),
                                       "largest_pull": float(np.abs(pull[:, i]).max()), "median_uncertainty": float(np.median(sigma[:, i])),
                                       "median_absolute_error": float(np.median(np.abs(out["parameters"][:, i] - mock["truth"][:, i].numpy())))}
-        checks[f"{name}_centred"] = bool(abs(pull[:, i].mean()) <= limits["max_mean_pull_in_standard_errors"] * error)
-        checks[f"{name}_spread"] = bool(low <= pull[:, i].std(ddof=1) <= high)
+        checks[f"{parameter}_centred"] = bool(abs(pull[:, i].mean()) <= limits["max_mean_pull_in_standard_errors"] * error)
+        checks[f"{parameter}_spread"] = bool(low <= pull[:, i].std(ddof=1) <= high)
     report["passed"] = all(checks.values())
-    np.savez_compressed(ROOT / "results" / "fit_exact.npz", truth=mock["truth"].numpy(), noise=mock["noise"].numpy(), **out)
-    (ROOT / "results" / "fit_exact.json").write_text(json.dumps(report, indent=2) + "\n")
+    np.savez_compressed(ROOT / "results" / f"fit_{name}_seed{seed}.npz", truth=mock["truth"].numpy(), noise=mock["noise"].numpy(), **out)
+    (ROOT / "results" / f"fit_{name}_seed{seed}.json").write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps({k: v for k, v in report.items() if k != "config"}, indent=1))
 
 
