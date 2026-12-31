@@ -1,0 +1,10 @@
+{
+  "arc_fraction_of_peak": 0.1,
+  "arc_fraction_checks": [0.05, 0.2],
+  "thin_square_pixels": 7,
+  "min_pixels_thin_and_thick": 20,
+  "frequency_band_width_cycles_per_arcsec": 1.0,
+  "frequency_max_cycles_per_arcsec": 8.0,
+  "einstein_radius_edges_arcsec": [0.0, 1.0, 1.5, 2.2, 10.0],
+  "bootstrap_draws": 10000
+}

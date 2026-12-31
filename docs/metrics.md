@@ -1,0 +1,37 @@
+# How the test errors are defined
+
+Fixed before any model was run on the 3,000 test pairs. The numbers are in
+`configs/evaluation.json`. The arc cut-off and the thin-arc width were chosen
+from true validation images only, without looking at any model's errors.
+
+**Truth.** Clean images from the exact ray tracer (16 rays per pixel) with the
+blur used in training, not the published noisy observations.
+
+**Arc pixels.** Pixels where the true image is brighter than 10% of its own
+peak. On validation images this is typically 6% of the pixels and 80% of the
+light. The noise level is not used, because it varies about 30-fold between
+the published sets and the cut-off would mean something different in each.
+5% and 20% are also reported, to show whether conclusions depend on the choice.
+"Arc" here means any lensed light above the cut-off, not only stretched arcs.
+
+**Thin and thick arcs.** An arc pixel is thick if some 7 x 7 pixel square
+(0.42 arcsec) of arc pixels contains it, and thin otherwise. Thin therefore
+also includes the corners of broad images. Images need at least 20 pixels of
+each kind to be counted.
+
+**Errors for one image** (p = prediction, t = truth):
+- relative L2: |p - t| / |t|
+- arc, thin and thick error: the same, using only those pixels
+- arc share: fraction of the squared error that falls on arc pixels
+- flux error: (sum p - sum t) / sum t, with its sign
+- frequency error: |P - T| / |T| in rings of spatial frequency 1 cycle/arcsec
+  wide, from 0 to 8 (P and T are Fourier transforms)
+- power ratio: |P|^2 / |T|^2 in the same rings; below 1 means lost detail
+
+**Summaries.** Typical = median image, worst = 99th percentile. Spread between
+training seeds and a 95% interval over halos are reported separately. The
+interval resamples the 465 distinct halos, not the 3,000 images.
+
+**Reported separately.** Images by Einstein radius (above 2.2 arcsec is rare in
+training), and images that the training rules would have rejected because light
+reaches the edge.
