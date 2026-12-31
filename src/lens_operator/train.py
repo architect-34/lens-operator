@@ -38,12 +38,21 @@ def make_optimiser(model: torch.nn.Module, lr: float, weight_decay: float) -> to
 
 
 def predict(model, data: dict, config: dict, index=slice(None), full_precision: bool = False) -> torch.Tensor:
-    """Images from the network. 16-bit by default, as in training; use full_precision for tiny differences between images."""
+    """Images from the network. 16-bit by default, as in training; use full_precision for tiny differences between images.
+
+    Turning autocast off is not enough: PyTorch also rounds the inputs of GPU
+    convolutions to about 3 digits (TF32) unless told not to.
+    """
     device = next(model.parameters()).device
     x = network_input(data["kappa"][index].to(device, non_blocking=True), data["source"][index].to(device, non_blocking=True),
                       config["source_input"], config["log_mean"], config["log_std"]).to(memory_format=torch.channels_last)
-    with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda" and not full_precision):
-        out = model(x)
+    tf32 = torch.backends.cudnn.allow_tf32
+    torch.backends.cudnn.allow_tf32 = tf32 and not full_precision
+    try:
+        with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda" and not full_precision):
+            out = model(x)
+    finally:
+        torch.backends.cudnn.allow_tf32 = tf32
     return out.float()
 
 

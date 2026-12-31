@@ -1,6 +1,6 @@
 {
-  "model": "exact",
-  "seed": 0,
+  "model": "exact_seed0",
+  "lens_seed": 0,
   "lenses": 300,
   "config": {
     "seed": 0,
@@ -42,10 +42,12 @@
       "max_fraction_beyond_5_sigma": 0.01
     }
   },
-  "seconds": 242.9,
+  "seconds": 314.3,
   "converged_fraction": 1.0,
   "fraction_beyond_5_sigma": 0.0,
   "reduced_chi2_mean": 0.9998152142582883,
+  "reduced_chi2_median": 1.0001754828813554,
+  "failed_fraction": 0.0,
   "parameters": {
     "einstein_radius": {
       "mean_pull": -0.004487474779731723,
@@ -53,7 +55,12 @@
       "pull_sd": 0.9551243174811835,
       "largest_pull": 2.7354254199242005,
       "median_uncertainty": 0.0004158503905626544,
-      "median_absolute_error": 0.0002327921314420056
+      "median_absolute_error": 0.0002327921314420056,
+      "median_error": 5.2989296255301355e-06,
+      "bias": -5.845763727478174e-06,
+      "bias_standard_error": 2.5555932057434934e-05,
+      "bias_over_median_uncertainty": -0.014057372218813433,
+      "fraction_within_3_sigma": 1.0
     },
     "e1": {
       "mean_pull": -0.04732761183376426,
@@ -61,7 +68,12 @@
       "pull_sd": 1.0281370091992732,
       "largest_pull": 3.2490099911072012,
       "median_uncertainty": 0.0006520842168596812,
-      "median_absolute_error": 0.00042664413746761054
+      "median_absolute_error": 0.00042664413746761054,
+      "median_error": -2.995919993816626e-05,
+      "bias": -5.0210207660706585e-05,
+      "bias_standard_error": 4.8068111378002925e-05,
+      "bias_over_median_uncertainty": -0.07699957515075245,
+      "fraction_within_3_sigma": 0.99
     },
     "e2": {
       "mean_pull": 0.014701378832258945,
@@ -69,7 +81,12 @@
       "pull_sd": 0.9031200756055554,
       "largest_pull": 2.9479024052073366,
       "median_uncertainty": 0.0006051939944664366,
-      "median_absolute_error": 0.0003397133182869217
+      "median_absolute_error": 0.0003397133182869217,
+      "median_error": 2.0800011994760725e-06,
+      "bias": -3.6069954757078148e-06,
+      "bias_standard_error": 4.382653005693221e-05,
+      "bias_over_median_uncertainty": -0.0059600648861162075,
+      "fraction_within_3_sigma": 1.0
     }
   },
   "checks": {

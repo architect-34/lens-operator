@@ -147,3 +147,19 @@ How network fits are judged (fixed before running any):
 - A fit has failed if the Einstein radius is off by more than 0.1 arcsec or
   either ellipticity number by more than 0.1.
 - Reduced chi2 shows whether the failure is visible: about 1 is a good match.
+
+Correction after the first network fits: "32-bit" network runs were not fully
+32-bit. PyTorch rounds the inputs of GPU convolutions to about 3 digits (TF32)
+by default, which made chi2 jump by up to 88 when the radius moved by 1e-7
+arcsec, and only 35 to 48% of network fits converged. `full_precision` now turns
+this off, and the clump test, the precision check and all network fits were run
+again. The first results are kept in `results/tf32/`. The exact ray tracer does
+not use these convolutions, so its images and fits are unaffected. The judging
+rules above did not change.
+
+Added at the same time, after seeing the first network fits:
+- A fit looks acceptable if its reduced chi2 is no more than 3 expected standard
+  deviations (sqrt(2 / 16381)) above 1. Among those, we count how many have all
+  three parameters within 3 of their own error bars.
+- `scripts/check_network_fits.py` fits 100 lenses again from the true lens, to
+  tell network errors from optimiser errors.
