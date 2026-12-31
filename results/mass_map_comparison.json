@@ -1,0 +1,78 @@
+{
+  "medians_at_equal_radius": {
+    "1.5-2.2": {
+      "validation": {
+        "maps": 724,
+        "einstein_radius": 1.7721807956695557,
+        "peak_offset_arcsec": 0.17512716352939606,
+        "clumps": 1.0,
+        "lumpy_mass": 1.3446462154388428,
+        "elongation": 0.06466302275657654,
+        "peak_kappa": 29.695457458496094,
+        "steepness": 1.0540635585784912,
+        "edge_kappa": 0.16283097863197327,
+        "mean_clumps": 1.8756905794143677
+      },
+      "test": {
+        "maps": 1364,
+        "einstein_radius": 1.8327149152755737,
+        "peak_offset_arcsec": 0.6371185779571533,
+        "clumps": 1.0,
+        "lumpy_mass": 1.4429142475128174,
+        "elongation": 0.059490568935871124,
+        "peak_kappa": 32.90393829345703,
+        "steepness": 1.055357813835144,
+        "edge_kappa": 0.16879554092884064,
+        "mean_clumps": 2.079911947250366
+      }
+    },
+    "2.2-3.0": {
+      "large_rings": {
+        "maps": 1298,
+        "einstein_radius": 2.2679600715637207,
+        "peak_offset_arcsec": 0.258362740278244,
+        "clumps": 1.0,
+        "lumpy_mass": 1.5381383895874023,
+        "elongation": 0.05209425836801529,
+        "peak_kappa": 30.698421478271484,
+        "steepness": 0.9854880571365356,
+        "edge_kappa": 0.2556079030036926,
+        "mean_clumps": 2.050076961517334
+      },
+      "test": {
+        "maps": 638,
+        "einstein_radius": 2.3817086219787598,
+        "peak_offset_arcsec": 0.6371185779571533,
+        "clumps": 1.0,
+        "lumpy_mass": 1.7608178853988647,
+        "elongation": 0.05392668768763542,
+        "peak_kappa": 39.45229721069336,
+        "steepness": 1.0360405445098877,
+        "edge_kappa": 0.2261553406715393,
+        "mean_clumps": 2.0219435691833496
+      }
+    }
+  },
+  "spearman_with_unet_test_error": {
+    "1.5-2.2": {
+      "einstein_radius": 0.19551740720265864,
+      "peak_offset_arcsec": 0.37840663189089263,
+      "clumps": 0.16094362668718667,
+      "lumpy_mass": 0.21570842047609728,
+      "elongation": 0.0836972750969648,
+      "peak_kappa": 0.08339633749327312,
+      "steepness": -0.04475336651045178,
+      "edge_kappa": 0.06412656732735038
+    },
+    "2.2-3.0": {
+      "einstein_radius": 0.5521780182782399,
+      "peak_offset_arcsec": 0.32956253363576327,
+      "clumps": 0.14675089684748802,
+      "lumpy_mass": 0.1656119995822801,
+      "elongation": 0.04882234551341829,
+      "peak_kappa": 0.11914815741052749,
+      "steepness": -0.0047370195409248755,
+      "edge_kappa": 0.207020717771618
+    }
+  }
+}

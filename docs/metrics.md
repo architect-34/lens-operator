@@ -67,3 +67,11 @@ is always the exact ray tracer applied to the same finite 7.69 arcsec map.
 - Reference: 1,000 validation pairs. All three sets use validation galaxies, so
   only the mass maps differ. Images that the training rules would reject
   (light at the edge) are left out of all three.
+
+## Off-centre lenses (added after seeing the test results)
+
+`scripts/compare_mass_maps.py` and `scripts/off_centre_test.py` were written to
+explain why test errors are higher than validation errors, so they are
+follow-up checks and not planned tests. "Offset" is the distance from the map
+centre to the pixel with the highest kappa. A few very large offsets mean that
+a companion galaxy, not the main lens, has the highest pixel.

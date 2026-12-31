@@ -45,3 +45,9 @@ def test_deflection_approaches_the_exact_infinite_lens_as_the_map_grows():
         r = (x**2 + y**2).sqrt()
         worst.append(off[(r > 0.3) & (r < 2)].max().item())
     assert worst[0] / worst[1] == pytest.approx(4, rel=0.05)
+
+
+def test_moving_the_centre_by_whole_pixels_moves_the_map():
+    step = FOV / N
+    moved = draw(1.0, 0.6, 0.4, centre=(torch.tensor([5 * step]), torch.tensor([-3 * step])))
+    assert torch.allclose(moved[0, :-3, 5:], draw(1.0, 0.6, 0.4)[0, 3:, :-5], rtol=1e-4)
