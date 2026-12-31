@@ -1,0 +1,331 @@
+{
+  "epochs": 20,
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "pairs": 1000,
+  "models": {
+    "exact": {
+      "error_unchanged": [
+        0.0
+      ],
+      "checks": {
+        "brightness x0.5": {
+          "violation_mean": 0.0,
+          "violation_per_seed": [
+            0.0
+          ],
+          "violation_ci95_over_halos": [
+            0.0,
+            0.0
+          ],
+          "violation_median": 0.0,
+          "violation_p99": 0.0,
+          "error_mean": 0.0,
+          "error_per_seed": [
+            0.0
+          ],
+          "total_light_ratio_median": 0.5
+        },
+        "brightness x2": {
+          "violation_mean": 0.0,
+          "violation_per_seed": [
+            0.0
+          ],
+          "violation_ci95_over_halos": [
+            0.0,
+            0.0
+          ],
+          "violation_median": 0.0,
+          "violation_p99": 0.0,
+          "error_mean": 0.0,
+          "error_per_seed": [
+            0.0
+          ],
+          "total_light_ratio_median": 2.0
+        },
+        "turn 90": {
+          "violation_mean": 2.310509216840728e-06,
+          "violation_per_seed": [
+            2.310509216840728e-06
+          ],
+          "violation_ci95_over_halos": [
+            2.240953365648029e-06,
+            2.3801375215385833e-06
+          ],
+          "violation_median": 2.1002915673307143e-06,
+          "violation_p99": 5.884477559447987e-06,
+          "error_mean": 2.310509216840728e-06,
+          "error_per_seed": [
+            2.310509216840728e-06
+          ],
+          "total_light_ratio_median": 1.0
+        },
+        "turn 180": {
+          "violation_mean": 1.9445267298578983e-06,
+          "violation_per_seed": [
+            1.9445267298578983e-06
+          ],
+          "violation_ci95_over_halos": [
+            1.888184798025492e-06,
+            2.002302470218989e-06
+          ],
+          "violation_median": 1.785955191735411e-06,
+          "violation_p99": 4.668142992159119e-06,
+          "error_mean": 1.9445267298578983e-06,
+          "error_per_seed": [
+            1.9445267298578983e-06
+          ],
+          "total_light_ratio_median": 1.0
+        },
+        "turn 270": {
+          "violation_mean": 2.31418061957811e-06,
+          "violation_per_seed": [
+            2.31418061957811e-06
+          ],
+          "violation_ci95_over_halos": [
+            2.24632726911492e-06,
+            2.382376429533358e-06
+          ],
+          "violation_median": 2.1093126179039245e-06,
+          "violation_p99": 5.674432031810284e-06,
+          "error_mean": 2.31418061957811e-06,
+          "error_per_seed": [
+            2.31418061957811e-06
+          ],
+          "total_light_ratio_median": 1.0
+        }
+      }
+    },
+    "unet": {
+      "error_unchanged": [
+        0.18589195609092712,
+        0.18931844830513,
+        0.18089526891708374
+      ],
+      "checks": {
+        "brightness x0.5": {
+          "violation_mean": 0.21165651082992554,
+          "violation_per_seed": [
+            0.1989504098892212,
+            0.1869376301765442,
+            0.24908150732517242
+          ],
+          "violation_ci95_over_halos": [
+            0.20610152570551604,
+            0.21716595108264378
+          ],
+          "violation_median": 0.18266882002353668,
+          "violation_p99": 0.5318393111228943,
+          "error_mean": 0.282389372587204,
+          "error_per_seed": [
+            0.2763080298900604,
+            0.26171600818634033,
+            0.30914410948753357
+          ],
+          "total_light_ratio_median": 0.48757636547088623
+        },
+        "brightness x2": {
+          "violation_mean": 0.2180967628955841,
+          "violation_per_seed": [
+            0.23822888731956482,
+            0.20939204096794128,
+            0.2066693753004074
+          ],
+          "violation_ci95_over_halos": [
+            0.21490292454229828,
+            0.22134168698628537
+          ],
+          "violation_median": 0.21390984952449799,
+          "violation_p99": 0.40640437602996826,
+          "error_mean": 0.28810107707977295,
+          "error_per_seed": [
+            0.3029749095439911,
+            0.2848610579967499,
+            0.2764672636985779
+          ],
+          "total_light_ratio_median": 2.0108933448791504
+        },
+        "turn 90": {
+          "violation_mean": 0.10249187052249908,
+          "violation_per_seed": [
+            0.10493995994329453,
+            0.10125439614057541,
+            0.10128126293420792
+          ],
+          "violation_ci95_over_halos": [
+            0.09919420836024792,
+            0.10584051577476726
+          ],
+          "violation_median": 0.09038514643907547,
+          "violation_p99": 0.2852272391319275,
+          "error_mean": 0.1850520819425583,
+          "error_per_seed": [
+            0.1854618340730667,
+            0.18917331099510193,
+            0.18052107095718384
+          ],
+          "total_light_ratio_median": 1.0008869171142578
+        },
+        "turn 180": {
+          "violation_mean": 0.10649203509092331,
+          "violation_per_seed": [
+            0.11171726882457733,
+            0.10399263352155685,
+            0.10376621782779694
+          ],
+          "violation_ci95_over_halos": [
+            0.10303469316103034,
+            0.1100812098986385
+          ],
+          "violation_median": 0.09396146982908249,
+          "violation_p99": 0.30296066403388977,
+          "error_mean": 0.1867131143808365,
+          "error_per_seed": [
+            0.18769674003124237,
+            0.19130069017410278,
+            0.1811419129371643
+          ],
+          "total_light_ratio_median": 1.0004959106445312
+        },
+        "turn 270": {
+          "violation_mean": 0.1020355224609375,
+          "violation_per_seed": [
+            0.10572744160890579,
+            0.09990524500608444,
+            0.10047389566898346
+          ],
+          "violation_ci95_over_halos": [
+            0.09873654113278087,
+            0.10535597732239584
+          ],
+          "violation_median": 0.08911162614822388,
+          "violation_p99": 0.29618388414382935,
+          "error_mean": 0.18613919615745544,
+          "error_per_seed": [
+            0.1872691959142685,
+            0.19042429327964783,
+            0.18072408437728882
+          ],
+          "total_light_ratio_median": 1.0004576444625854
+        }
+      }
+    },
+    "fno": {
+      "error_unchanged": [
+        0.20906701683998108,
+        0.2914017140865326,
+        0.20391058921813965
+      ],
+      "checks": {
+        "brightness x0.5": {
+          "violation_mean": 0.262359082698822,
+          "violation_per_seed": [
+            0.2970326840877533,
+            0.24351613223552704,
+            0.2465284913778305
+          ],
+          "violation_ci95_over_halos": [
+            0.25481556380129144,
+            0.2698125809129345
+          ],
+          "violation_median": 0.22428058087825775,
+          "violation_p99": 0.7206816673278809,
+          "error_mean": 0.3513314127922058,
+          "error_per_seed": [
+            0.3596744239330292,
+            0.3690924346446991,
+            0.3252273499965668
+          ],
+          "total_light_ratio_median": 0.4914560616016388
+        },
+        "brightness x2": {
+          "violation_mean": 0.26545295119285583,
+          "violation_per_seed": [
+            0.2894713878631592,
+            0.2685750126838684,
+            0.2383125126361847
+          ],
+          "violation_ci95_over_halos": [
+            0.26163504968910634,
+            0.26938313476858633
+          ],
+          "violation_median": 0.25511935353279114,
+          "violation_p99": 0.5023925304412842,
+          "error_mean": 0.3493924140930176,
+          "error_per_seed": [
+            0.3526788353919983,
+            0.38206946849823,
+            0.31342896819114685
+          ],
+          "total_light_ratio_median": 1.9434877634048462
+        },
+        "turn 90": {
+          "violation_mean": 0.16132409870624542,
+          "violation_per_seed": [
+            0.1301635205745697,
+            0.21120546758174896,
+            0.14260327816009521
+          ],
+          "violation_ci95_over_halos": [
+            0.15520278233971954,
+            0.16745461707986709
+          ],
+          "violation_median": 0.134529247879982,
+          "violation_p99": 0.5181189179420471,
+          "error_mean": 0.23594190180301666,
+          "error_per_seed": [
+            0.20934799313545227,
+            0.29358288645744324,
+            0.2048947513103485
+          ],
+          "total_light_ratio_median": 1.000952959060669
+        },
+        "turn 180": {
+          "violation_mean": 0.163832888007164,
+          "violation_per_seed": [
+            0.13137178122997284,
+            0.21675598621368408,
+            0.14337089657783508
+          ],
+          "violation_ci95_over_halos": [
+            0.1577323523605885,
+            0.16991444932174526
+          ],
+          "violation_median": 0.13556016981601715,
+          "violation_p99": 0.5237649083137512,
+          "error_mean": 0.2362479269504547,
+          "error_per_seed": [
+            0.21006017923355103,
+            0.29367688298225403,
+            0.2050066888332367
+          ],
+          "total_light_ratio_median": 1.0012855529785156
+        },
+        "turn 270": {
+          "violation_mean": 0.16043275594711304,
+          "violation_per_seed": [
+            0.12932410836219788,
+            0.2087789624929428,
+            0.14319518208503723
+          ],
+          "violation_ci95_over_halos": [
+            0.15442566444056016,
+            0.16654591420337914
+          ],
+          "violation_median": 0.13390955328941345,
+          "violation_p99": 0.5468304753303528,
+          "error_mean": 0.23562204837799072,
+          "error_per_seed": [
+            0.20901812613010406,
+            0.29306527972221375,
+            0.20478275418281555
+          ],
+          "total_light_ratio_median": 1.0006519556045532
+        }
+      }
+    }
+  }
+}

@@ -42,8 +42,10 @@ Exact lensing obeys two rules, and nothing in either network enforces them.
 Both are checked on 1,000 random test pairs, with the exact ray tracer put
 through the same code as a control.
 - Brightness: scaling the galaxy by 2 (or 0.5) must scale the image by the same
-  factor. Galaxies in training never exceed 1, so doubling also leaves the
-  training range; halving does not.
+  factor. (Corrected after the run: this page first said that halving stays
+  inside the training range. It does not. Every training and test galaxy peaks
+  at exactly 1, see `results/source_peaks.json`, so both changes are new to the
+  networks. The checks themselves are unchanged.)
 - Rotation: turning the mass map and galaxy by 90, 180 or 270 degrees must turn
   the image. These turns are exact on the pixel grid.
 
