@@ -1,0 +1,103 @@
+{
+  "model": "unet_20ep_seed2",
+  "lens_seed": 0,
+  "lenses": 300,
+  "config": {
+    "seed": 0,
+    "lenses": 300,
+    "einstein_radius_range_arcsec": [
+      1.0,
+      2.0
+    ],
+    "axis_ratio_range": [
+      0.5,
+      1.0
+    ],
+    "start_radii_arcsec": [
+      0.5,
+      2.6,
+      22
+    ],
+    "start_ellipticities": [
+      0.15,
+      0.3
+    ],
+    "start_directions": 6,
+    "starts_kept": 3,
+    "difference_step": 0.005,
+    "max_iterations": 40,
+    "limits_radius": [
+      0.2,
+      3.2
+    ],
+    "limit_ellipticity": 0.6,
+    "converged_below": 0.01,
+    "pass": {
+      "max_mean_pull_in_standard_errors": 3.0,
+      "pull_sd_range": [
+        0.85,
+        1.15
+      ],
+      "min_converged_fraction": 0.99,
+      "max_fraction_beyond_5_sigma": 0.01
+    }
+  },
+  "seconds": 789.3,
+  "converged_fraction": 0.9833333333333333,
+  "fraction_beyond_5_sigma": 0.9066666666666666,
+  "reduced_chi2_mean": 1.9855279163868773,
+  "reduced_chi2_median": 1.1435172239405484,
+  "failed_fraction": 0.0,
+  "parameters": {
+    "einstein_radius": {
+      "mean_pull": -15.880301554522703,
+      "mean_pull_standard_error": 1.6568119893520439,
+      "pull_sd": 28.69682544147006,
+      "largest_pull": 325.79836035017627,
+      "median_uncertainty": 0.0004375600710831159,
+      "median_absolute_error": 0.004385322246703849,
+      "median_error": -0.004298200199655877,
+      "bias": -0.004606591748322937,
+      "bias_standard_error": 0.00023796024696559742,
+      "bias_over_median_uncertainty": -10.527907029816486,
+      "fraction_within_3_sigma": 0.10666666666666667
+    },
+    "e1": {
+      "mean_pull": -0.8488725877741375,
+      "mean_pull_standard_error": 0.8112273266568728,
+      "pull_sd": 14.050869462579781,
+      "largest_pull": 90.19745203684947,
+      "median_uncertainty": 0.0006999344754915446,
+      "median_absolute_error": 0.0024879539474703194,
+      "median_error": -0.00040294577144227295,
+      "bias": -0.000799553308867419,
+      "bias_standard_error": 0.0004733052891754315,
+      "bias_over_median_uncertainty": -1.14232594173321,
+      "fraction_within_3_sigma": 0.43333333333333335
+    },
+    "e2": {
+      "mean_pull": 2.7513134239719284,
+      "mean_pull_standard_error": 1.195158699980872,
+      "pull_sd": 20.70075591474839,
+      "largest_pull": 257.05871638765393,
+      "median_uncertainty": 0.0006546022135645159,
+      "median_absolute_error": 0.0027282464292176893,
+      "median_error": 6.354635143829279e-05,
+      "bias": 0.00044414345357784085,
+      "bias_standard_error": 0.0004020561697165477,
+      "bias_over_median_uncertainty": 0.678493662829735,
+      "fraction_within_3_sigma": 0.4
+    }
+  },
+  "checks": {
+    "converged": false,
+    "few_outliers": false,
+    "einstein_radius_centred": false,
+    "einstein_radius_spread": false,
+    "e1_centred": true,
+    "e1_spread": false,
+    "e2_centred": true,
+    "e2_spread": false
+  },
+  "passed": false
+}

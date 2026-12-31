@@ -163,3 +163,10 @@ Added at the same time, after seeing the first network fits:
   three parameters within 3 of their own error bars.
 - `scripts/check_network_fits.py` fits 100 lenses again from the true lens, to
   tell network errors from optimiser errors.
+
+Correction to the judging rule, made after seeing the results: requiring the
+median absolute error to be below half an error bar was a mistake. Noise alone
+gives about 0.67 error bars, so even the exact ray tracer fails. The error the
+network adds is instead measured as the median absolute difference between the
+network fit and the exact fit of the same noisy image, and that must be below
+half an error bar. The bias rule is unchanged. The networks fail either version.
