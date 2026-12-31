@@ -1,5 +1,3 @@
-"""Tests for the bias calculation. They are skipped until it is written."""
-
 import numpy as np
 import pytest
 
@@ -7,10 +5,7 @@ from lens_operator.bias import bias
 
 
 def run(*arrays):
-    try:
-        return bias(*(np.asarray(a, dtype=float) for a in arrays))
-    except NotImplementedError:
-        pytest.skip("bias() is not written yet")
+    return bias(*(np.asarray(a, dtype=float) for a in arrays))
 
 
 TRUE = [1.50, 1.20, 1.80, 1.40]

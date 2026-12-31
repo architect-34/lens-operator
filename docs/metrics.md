@@ -135,3 +135,15 @@ Settings are in `configs/fitting.json`, fixed before the run.
   three parameters: mean pull within 3 standard errors of 0, spread between
   0.85 and 1.15; and at least 99% of fits converged and at most 1% with any
   pull beyond 5.
+
+How network fits are judged (fixed before running any):
+- The same 300 lenses, noise and starting points as the exact fit (seed 0), for
+  all three training seeds of both networks, in 32-bit precision.
+- Bias = mean of (fitted - true), with its standard error over lenses. The
+  median error is given too, because a few failed fits can dominate a mean.
+- Negligible: bias and typical (median) absolute error both below half the
+  fit's own error bar. Otherwise the network's errors, not the noise, limit the
+  fit, and its error bars cannot be trusted.
+- A fit has failed if the Einstein radius is off by more than 0.1 arcsec or
+  either ellipticity number by more than 0.1.
+- Reduced chi2 shows whether the failure is visible: about 1 is a good match.
