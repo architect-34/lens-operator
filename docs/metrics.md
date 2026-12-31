@@ -35,3 +35,18 @@ interval resamples the 465 distinct halos, not the 3,000 images.
 **Reported separately.** Images by Einstein radius (above 2.2 arcsec is rare in
 training), and images that the training rules would have rejected because light
 reaches the edge.
+
+## Physics checks
+
+Exact lensing obeys two rules, and nothing in either network enforces them.
+Both are checked on 1,000 random test pairs, with the exact ray tracer put
+through the same code as a control.
+- Brightness: scaling the galaxy by 2 (or 0.5) must scale the image by the same
+  factor. Galaxies in training never exceed 1, so doubling also leaves the
+  training range; halving does not.
+- Rotation: turning the mass map and galaxy by 90, 180 or 270 degrees must turn
+  the image. These turns are exact on the pixel grid.
+
+Violation = |changed output - expected output| / |expected output|, where the
+expected output is the model's own original output, scaled or turned. The error
+against the exact image is reported beside it.
