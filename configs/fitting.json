@@ -1,0 +1,15 @@
+{
+  "seed": 0,
+  "lenses": 300,
+  "einstein_radius_range_arcsec": [1.0, 2.0],
+  "axis_ratio_range": [0.5, 1.0],
+  "start_radii_arcsec": [0.5, 2.6, 43],
+  "starts_kept": 3,
+  "difference_step": 0.005,
+  "max_iterations": 40,
+  "limits_radius": [0.2, 3.2],
+  "limit_ellipticity": 0.6,
+  "converged_below": 0.01,
+  "pass": {"max_mean_pull_in_standard_errors": 3.0, "pull_sd_range": [0.85, 1.15], "min_converged_fraction": 0.99,
+           "max_fraction_beyond_5_sigma": 0.01}
+}

@@ -105,3 +105,27 @@ network's images, and dT = T1 - T0, dP = P1 - P0:
   accuracy but swamps the lightest clumps (`results/precision_check.json`). The
   32-bit clump results are the ones to use. The 16-bit ones are kept for
   comparison. The fitting test must use 32 bits for the same reason.
+
+## Fitting test
+
+Settings are in `configs/fitting.json`, fixed before the run.
+- Mock data: 300 centred elliptical isothermal lenses, Einstein radius 1 to 2
+  arcsec, axis ratio q from 0.5 to 1, drawn on the finite map, with validation
+  galaxies. Images come from the exact ray tracer, plus Gaussian noise whose
+  size is drawn from the published sets' noise levels.
+- Fitted: Einstein radius and two ellipticity numbers, e1 = e cos 2f and
+  e2 = e sin 2f, with e = (1 - q) / (1 + q) and f the angle of the long axis.
+  Two numbers are used because the angle means nothing for a round lens.
+- Known to the fit: the galaxy, the lens centre, the blur and the noise level.
+  There is no external shear. All of this makes the test easier than a real fit.
+- Truth, exact fit and network fit all use the same map-drawing function, so
+  the mass missing outside the map is missing everywhere and causes no bias.
+- Method: least squares (Levenberg-Marquardt). It starts from round lenses at
+  the three best of 43 radii and never sees the true values. Slopes are finite
+  differences for every model, so no model gets special treatment.
+- Pull = (fitted - true) / estimated uncertainty. If the exact fit works, pulls
+  have mean 0 and spread 1.
+- The exact fit must pass before any network fit is judged. For each of the
+  three parameters: mean pull within 3 standard errors of 0, spread between
+  0.85 and 1.15; and at least 99% of fits converged and at most 1% with any
+  pull beyond 5.
