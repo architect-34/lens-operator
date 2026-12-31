@@ -52,3 +52,18 @@ through the same code as a control.
 Violation = |changed output - expected output| / |expected output|, where the
 expected output is the model's own original output, scaled or turned. The error
 against the exact image is reported beside it.
+
+## Unfamiliar lenses
+
+Settings are in `configs/unfamiliar_lenses.json`, fixed before the run. Truth
+is always the exact ray tracer applied to the same finite 7.69 arcsec map.
+- Large rings: the 1,298 pairs held out of training for having an Einstein
+  radius above 2.2 arcsec. Reported separately for halos that training contains
+  at a smaller size and halos that it does not contain.
+- Analytic lenses: 1,500 smooth elliptical isothermal lenses with random size,
+  axis ratio and angle, centred, without clumps or outside mass. They are drawn
+  as pixel averages on the finite map, so mass beyond the map is missing for
+  the truth and the networks alike.
+- Reference: 1,000 validation pairs. All three sets use validation galaxies, so
+  only the mass maps differ. Images that the training rules would reject
+  (light at the edge) are left out of all three.

@@ -1,0 +1,10 @@
+{
+  "seed": 0,
+  "validation_pairs": 1000,
+  "analytic_lenses": 1500,
+  "einstein_radius_range_arcsec": [0.5, 2.6],
+  "axis_ratio_range": [0.5, 1.0],
+  "axis_ratio_edges": [0.5, 0.65, 0.8, 1.0],
+  "subpixels": 8,
+  "core_arcsec": 0.001
+}
