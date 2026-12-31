@@ -3,7 +3,7 @@ import torch
 
 from lens_operator.deflection import deflection
 from lens_operator.einstein import einstein_radius
-from lens_operator.profiles import elliptical_isothermal
+from lens_operator.profiles import critical_mass_per_arcsec2, elliptical_isothermal, truncated_clump
 from lens_operator.raytracer import pixel_grid
 
 FOV, N = 7.688719272613525, 128
@@ -51,3 +51,32 @@ def test_moving_the_centre_by_whole_pixels_moves_the_map():
     step = FOV / N
     moved = draw(1.0, 0.6, 0.4, centre=(torch.tensor([5 * step]), torch.tensor([-3 * step])))
     assert torch.allclose(moved[0, :-3, 5:], draw(1.0, 0.6, 0.4)[0, 3:, :-5], rtol=1e-4)
+
+
+@pytest.mark.parametrize("b, a", [(0.005, 0.09), (0.1, 0.4)])
+@pytest.mark.parametrize("place", [0.0, 0.017])
+def test_clump_has_the_right_mass(b, a, place):
+    fov, centre = 60 * a, [torch.tensor([place], dtype=torch.float64)] * 2
+    kappa = truncated_clump(*(torch.tensor([v], dtype=torch.float64) for v in (b, a)), centre, 128, fov, 32, 1e-4)
+    # A map 30 a in half-width misses about 2 percent of the mass; the exact value inside a circle is known.
+    x, y = pixel_grid(128, fov, dtype=torch.float64)
+    r = 20 * a
+    inside = ((x - place) ** 2 + (y - place) ** 2).sqrt() < r
+    exact = torch.pi * b * (r + a - (r**2 + a**2) ** 0.5)
+    assert (kappa[0] * inside).sum().item() * (fov / 128) ** 2 == pytest.approx(exact, rel=0.02)
+
+
+def test_clump_on_the_real_grid_does_not_depend_on_subpixel_position():
+    b, a = torch.full((40,), 0.005, dtype=torch.float64), torch.full((40,), 0.09, dtype=torch.float64)
+    g = torch.Generator().manual_seed(0)
+    centre = torch.rand(2, 40, dtype=torch.float64, generator=g) * 0.06
+    total = truncated_clump(b, a, centre, N, FOV).sum((1, 2))
+    assert (total.max() / total.min() - 1).item() < 0.03
+
+
+def test_critical_mass():
+    """Checked against the hand formula c^2 / (4 pi G) with G, c and the solar mass in SI units."""
+    a = critical_mass_per_arcsec2(0.5, 2.0, 70, 0.3)
+    assert 299792458.0**2 / (4 * torch.pi * 6.6743e-11) * 3.0857e22 / 1.98847e30 == pytest.approx(1.6628e18, rel=2e-3)
+    # Distances from the standard flat-universe calculation: 1259, 1726 and 1097 Mpc.
+    assert a == pytest.approx(1.6628e18 * 1726 / (1259 * 1097) * (1259 * torch.pi / 648000) ** 2, rel=5e-3)

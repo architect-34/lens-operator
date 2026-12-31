@@ -75,3 +75,28 @@ explain why test errors are higher than validation errors, so they are
 follow-up checks and not planned tests. "Offset" is the distance from the map
 centre to the pixel with the highest kappa. A few very large offsets mean that
 a companion galaxy, not the main lens, has the highest pixel.
+
+## Small clumps
+
+Settings are in `configs/clumps.json`, fixed before the run.
+- 300 smooth centred elliptical lenses with validation galaxies. Each is imaged
+  without a clump and with one clump of each mass, at the same place.
+- Place: a random pixel where the exact smooth image is brighter than half its
+  peak. This is the favourable case, because clumps away from the light do less.
+- Clump: a truncated isothermal profile, b/2 (1/r - 1/sqrt(r^2 + a^2)), with the
+  usual tidal size a = sqrt(b x Einstein radius). Its total mass is pi b a.
+- Solar masses assume a lens at redshift 0.5 and a galaxy at 2.0. The files do
+  not give redshifts that we rely on, so masses scale with that assumption;
+  the images do not depend on it.
+
+With T0 and T1 the exact images without and with the clump, P0 and P1 the
+network's images, and dT = T1 - T0, dP = P1 - P0:
+- clump effect: |dT| / |T0|; network error: |P0 - T0| / |T0|. If the error is
+  larger, comparing a network image directly with data cannot isolate the clump.
+  Both are also given within 0.5 arcsec of the clump.
+- response error: |dP - dT| / |dT|. This lets the network's fixed mistakes
+  cancel. 1 is what a network that ignored the clump would score.
+- response strength: (dP . dT) / (dT . dT). 1 is right, 0 is no response.
+- effect in sigma: |dT| / noise, for the median noise of the published sets.
+  This is an upper limit on detectability, since refitting the smooth lens can
+  absorb part of the change.

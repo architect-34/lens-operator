@@ -1,0 +1,13 @@
+{
+  "seed": 0,
+  "lenses": 300,
+  "einstein_radius_range_arcsec": [1.0, 2.2],
+  "axis_ratio_range": [0.5, 1.0],
+  "clump_masses_msun": [1e8, 3e8, 1e9, 3e9, 1e10],
+  "position_min_fraction_of_peak": 0.5,
+  "near_clump_arcsec": 0.5,
+  "assumed_lens_redshift": 0.5,
+  "assumed_source_redshift": 2.0,
+  "hubble_km_s_mpc": 70.0,
+  "omega_matter": 0.3
+}
