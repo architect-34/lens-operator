@@ -100,3 +100,8 @@ network's images, and dT = T1 - T0, dP = P1 - P0:
 - effect in sigma: |dT| / noise, for the median noise of the published sets.
   This is an upper limit on detectability, since refitting the smooth lens can
   absorb part of the change.
+- Precision (added after the first run): networks run at 16 bits elsewhere, as
+  in training. Rounding then changes an image by about 1%, which barely affects
+  accuracy but swamps the lightest clumps (`results/precision_check.json`). The
+  32-bit clump results are the ones to use. The 16-bit ones are kept for
+  comparison. The fitting test must use 32 bits for the same reason.

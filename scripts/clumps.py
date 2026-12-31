@@ -1,8 +1,10 @@
 """Do the networks see small clumps of mass? Design: docs/metrics.md.
 
-    python scripts/clumps.py EPOCHS SEED [SEED ...]
+    python scripts/clumps.py 16|32 EPOCHS SEED [SEED ...]
 
-Writes results/clumps.json and .npz.
+The first argument is the networks' numerical precision in bits. Rounding at 16
+bits is as large as the effect of the lightest clumps, so use the 32-bit result.
+Writes results/clumps_<bits>bit.json and .npz.
 """
 
 import json
@@ -33,7 +35,7 @@ def norm(image: torch.Tensor, mask=1) -> np.ndarray:
 
 @torch.no_grad()
 def main() -> None:
-    epochs, seeds, count = int(sys.argv[1]), [int(s) for s in sys.argv[2:]], CONFIG["lenses"]
+    bits, epochs, seeds, count = int(sys.argv[1]), int(sys.argv[2]), [int(s) for s in sys.argv[3:]], CONFIG["lenses"]
     rng = np.random.default_rng(CONFIG["seed"])
     draw = lambda low, high: torch.from_numpy(rng.uniform(low, high, count))
     radius, ratio, angle = draw(*CONFIG["einstein_radius_range_arcsec"]), draw(*CONFIG["axis_ratio_range"]), draw(0, np.pi)
@@ -52,7 +54,7 @@ def main() -> None:
 
     unit = critical_mass_per_arcsec2(CONFIG["assumed_lens_redshift"], CONFIG["assumed_source_redshift"], CONFIG["hubble_km_s_mpc"], CONFIG["omega_matter"])
     noise = float(load()["noise_rms"].median())
-    maps, images, report = {}, {}, {"epochs": epochs, "seeds": seeds, "config": CONFIG, "solar_masses_per_unit": unit, "noise_rms": noise, "clumps": {}}
+    maps, images, report = {}, {}, {"bits": bits, "epochs": epochs, "seeds": seeds, "config": CONFIG, "solar_masses_per_unit": unit, "noise_rms": noise, "clumps": {}}
     for mass in CONFIG["clump_masses_msun"]:
         # mass / unit = pi b a with a = sqrt(b radius)
         b = (mass / unit / (np.pi * radius.sqrt())) ** (2 / 3)
@@ -64,7 +66,7 @@ def main() -> None:
     raw = {"radius": radius.numpy(), "x": cx.numpy(), "y": cy.numpy()}
     for name in ("unet", "fno"):
         runs = [load_model(name, epochs, s) for s in seeds]
-        run = lambda m, c, kappa: torch.cat([predict(m, {"kappa": kappa, "source": source}, c, slice(i, i + 64)).cpu() for i in range(0, count, 64)])
+        run = lambda m, c, kappa: torch.cat([predict(m, {"kappa": kappa, "source": source}, c, slice(i, i + 64), full_precision=bits == 32).cpu() for i in range(0, count, 64)])
         p0 = [run(m, c, smooth) for m, c in runs]
         report[name] = {"error": [float((norm(p - t0) / norm(t0)).mean()) for p in p0], "error_near": [float((norm(p - t0, near) / norm(t0, near)).mean()) for p in p0],
                         "error_sigma_median": [float(np.median(norm(p - t0) / noise)) for p in p0], "clumps": {}}
@@ -85,8 +87,8 @@ def main() -> None:
                 "fraction_better_than_no_response": float((response < 1).mean())}
             e = report["clumps"][f"{mass:.0e}"]
             print(f"  {mass:.0e} effect {e['effect']:.4f} near {e['effect_near']:.4f} sigma {e['effect_sigma_median']:.1f} b {e['median_strength_arcsec']:.4f} |", {k: np.round(v, 3).tolist() for k, v in row.items()}, flush=True)
-    np.savez_compressed(ROOT / "results" / "clumps.npz", **raw)
-    (ROOT / "results" / "clumps.json").write_text(json.dumps(report, indent=2) + "\n")
+    np.savez_compressed(ROOT / "results" / f"clumps_{bits}bit.npz", **raw)
+    (ROOT / "results" / f"clumps_{bits}bit.json").write_text(json.dumps(report, indent=2) + "\n")
 
 
 if __name__ == "__main__":

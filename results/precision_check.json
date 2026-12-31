@@ -1,0 +1,32 @@
+{
+  "unet_seed0": {
+    "test_error_16_bit": 0.18118202686309814,
+    "test_error_32_bit": 0.17992566525936127,
+    "median_change_from_rounding": 0.013085340149700642
+  },
+  "unet_seed1": {
+    "test_error_16_bit": 0.18639370799064636,
+    "test_error_32_bit": 0.1877303570508957,
+    "median_change_from_rounding": 0.008604795671999454
+  },
+  "unet_seed2": {
+    "test_error_16_bit": 0.17786040902137756,
+    "test_error_32_bit": 0.17680105566978455,
+    "median_change_from_rounding": 0.013682420365512371
+  },
+  "fno_seed0": {
+    "test_error_16_bit": 0.20474596321582794,
+    "test_error_32_bit": 0.2046951800584793,
+    "median_change_from_rounding": 0.009359262883663177
+  },
+  "fno_seed1": {
+    "test_error_16_bit": 0.2870160639286041,
+    "test_error_32_bit": 0.286734014749527,
+    "median_change_from_rounding": 0.0072358595207333565
+  },
+  "fno_seed2": {
+    "test_error_16_bit": 0.2003529965877533,
+    "test_error_32_bit": 0.2003898322582245,
+    "median_change_from_rounding": 0.006323027890175581
+  }
+}

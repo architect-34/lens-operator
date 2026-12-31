@@ -37,11 +37,12 @@ def make_optimiser(model: torch.nn.Module, lr: float, weight_decay: float) -> to
     return torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay, fused=fused)
 
 
-def predict(model, data: dict, config: dict, index=slice(None)) -> torch.Tensor:
+def predict(model, data: dict, config: dict, index=slice(None), full_precision: bool = False) -> torch.Tensor:
+    """Images from the network. 16-bit by default, as in training; use full_precision for tiny differences between images."""
     device = next(model.parameters()).device
     x = network_input(data["kappa"][index].to(device, non_blocking=True), data["source"][index].to(device, non_blocking=True),
                       config["source_input"], config["log_mean"], config["log_std"]).to(memory_format=torch.channels_last)
-    with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
+    with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda" and not full_precision):
         out = model(x)
     return out.float()
 
