@@ -170,3 +170,23 @@ gives about 0.67 error bars, so even the exact ray tracer fails. The error the
 network adds is instead measured as the median absolute difference between the
 network fit and the exact fit of the same noisy image, and that must be below
 half an error bar. The bias rule is unchanged. The networks fail either version.
+
+## Speed
+
+Fixed before running `scripts/speed.py`:
+- Same GPU for all, one program at a time, inputs already in GPU memory, no
+  gradients, no torch.compile for anyone. The time is from (mass map, galaxy) to
+  blurred image, and includes scaling the network's input.
+- Batches of 1, 8, 32 and 128. Each case warms up for 0.5 s, then three blocks of
+  at least 0.2 s are timed, waiting for the GPU to finish. All cases are repeated
+  three times in different random orders. We give the median and full range in
+  ms per image, and repeat everything in a second fresh process.
+- Exact ray tracer: "plain" is the code used in the rest of the project. "Tuned"
+  (`src/lens_operator/fast.py`) gives the same image but computes fixed kernels
+  once, as a trained network also has its weights ready. It is timed with 16, 4
+  and 1 rays per pixel. Its arithmetic is 32-bit, as the FFTs have no 16-bit mode.
+- Networks: 16-bit as in training, 32-bit with PyTorch's default TF32 rounding,
+  and full 32-bit. Speed uses training seed 0, as the seeds differ only in weights.
+- Speed is given next to image error on the same 500 test pairs, against the
+  16-ray exact image. Fewer rays are an approximation too, and are scored alike.
+- A is called faster than B only if its median is at least 10% lower in both runs.
