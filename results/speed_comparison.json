@@ -1,0 +1,511 @@
+{
+  "ms_per_image": {
+    "exact, plain, 16 rays": {
+      "1": 3.468096476416354,
+      "8": 0.772598191051257,
+      "32": 0.6013330568182389,
+      "128": 0.6227781263020704
+    },
+    "exact, tuned, 16 rays": {
+      "1": 1.4671622046451325,
+      "8": 0.5116355231092456,
+      "32": 0.4614404174107126,
+      "128": 0.44946887597660523
+    },
+    "exact, tuned, 4 rays": {
+      "1": 0.5334676498743748,
+      "8": 0.15500918452111417,
+      "32": 0.11951149616746018,
+      "128": 0.1376931217447937
+    },
+    "exact, tuned, 1 ray": {
+      "1": 0.29747555915217583,
+      "8": 0.038457934851643616,
+      "32": 0.02004043452899002,
+      "128": 0.026147937197180685
+    },
+    "unet, 16-bit": {
+      "1": 3.6535564228893476,
+      "8": 0.7189341543651402,
+      "32": 0.9005073839285187,
+      "128": 0.85472130664066
+    },
+    "unet, 32-bit with TF32": {
+      "1": 3.581005638471466,
+      "8": 1.083823950520868,
+      "32": 1.0929187395833189,
+      "128": 1.138658931640557
+    },
+    "unet, full 32-bit": {
+      "1": 9.856175677272201,
+      "8": 3.671299060267863,
+      "32": 2.169369143229294,
+      "128": 2.208983949218757
+    },
+    "fno, 16-bit": {
+      "1": 3.351572672889822,
+      "8": 1.432069590277665,
+      "32": 1.692512988281214,
+      "128": 1.7039844921874492
+    },
+    "fno, 32-bit with TF32": {
+      "1": 2.8773778253727036,
+      "8": 2.5464809999999005,
+      "32": 2.6960159843749665,
+      "128": 3.5393540585937355
+    },
+    "fno, full 32-bit": {
+      "1": 2.585892103703684,
+      "8": 3.268927562499968,
+      "32": 3.28962685937495,
+      "128": 3.3897208515624166
+    }
+  },
+  "error_mean": {
+    "exact, plain, 16 rays": 0.0,
+    "exact, tuned, 16 rays": 3.143695494145504e-06,
+    "exact, tuned, 4 rays": 0.0031988315749913454,
+    "exact, tuned, 1 ray": 0.016132373362779617,
+    "unet, 16-bit": 0.18181190391381583,
+    "unet, 32-bit with TF32": 0.18148569266001383,
+    "unet, full 32-bit": 0.18155286212762198,
+    "fno, 16-bit": 0.23070448140303293,
+    "fno, 32-bit with TF32": 0.2306063175201416,
+    "fno, full 32-bit": 0.23060113688309988
+  },
+  "largest_change_between_runs": 0.20656760622632603,
+  "networks_against_exact": {
+    "unet, 16-bit / exact, plain, 16 rays": {
+      "1": {
+        "time_ratio": 1.0534760055650565,
+        "faster": "tie"
+      },
+      "8": {
+        "time_ratio": 0.9305408201731648,
+        "faster": "tie"
+      },
+      "32": {
+        "time_ratio": 1.4975185111114044,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 1.3724330873915258,
+        "faster": "exact"
+      }
+    },
+    "unet, 16-bit / exact, tuned, 16 rays": {
+      "1": {
+        "time_ratio": 2.4902198348089573,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 1.4051685660841646,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 1.9515138898788904,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 1.9016251231712606,
+        "faster": "exact"
+      }
+    },
+    "unet, 16-bit / exact, tuned, 4 rays": {
+      "1": {
+        "time_ratio": 6.848693493878619,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 4.638010041703125,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 7.534901769338765,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 6.207436477653815,
+        "faster": "exact"
+      }
+    },
+    "unet, 16-bit / exact, tuned, 1 ray": {
+      "1": {
+        "time_ratio": 12.281870931858116,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 18.69403953016511,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 44.93452388099998,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 32.68790574932303,
+        "faster": "exact"
+      }
+    },
+    "unet, 32-bit with TF32 / exact, plain, 16 rays": {
+      "1": {
+        "time_ratio": 1.0325565228138587,
+        "faster": "tie"
+      },
+      "8": {
+        "time_ratio": 1.4028300390480244,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 1.8174931964760894,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 1.828354085590131,
+        "faster": "exact"
+      }
+    },
+    "unet, 32-bit with TF32 / exact, tuned, 16 rays": {
+      "1": {
+        "time_ratio": 2.4407700983120786,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 2.11835164207206,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 2.3684937390530933,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 2.533343224637036,
+        "faster": "exact"
+      }
+    },
+    "unet, 32-bit with TF32 / exact, tuned, 4 rays": {
+      "1": {
+        "time_ratio": 6.71269502342785,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 6.991998273323203,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 9.144883752872737,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 8.26954111586631,
+        "faster": "exact"
+      }
+    },
+    "unet, 32-bit with TF32 / exact, tuned, 1 ray": {
+      "1": {
+        "time_ratio": 12.037982712521186,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 28.182063199749468,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 54.5356807509502,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 43.54679770927893,
+        "faster": "exact"
+      }
+    },
+    "unet, full 32-bit / exact, plain, 16 rays": {
+      "1": {
+        "time_ratio": 2.84195544855683,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 4.751886689344183,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 3.6076000123921594,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 3.546983838907852,
+        "faster": "exact"
+      }
+    },
+    "unet, full 32-bit / exact, tuned, 16 rays": {
+      "1": {
+        "time_ratio": 6.71785004143843,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 7.175614073778764,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 4.701298502203831,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 4.914653866564354,
+        "faster": "exact"
+      }
+    },
+    "unet, full 32-bit / exact, tuned, 4 rays": {
+      "1": {
+        "time_ratio": 18.47567641560498,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 23.6843969704762,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 18.15197041956166,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 16.042805342978436,
+        "faster": "exact"
+      }
+    },
+    "unet, full 32-bit / exact, tuned, 1 ray": {
+      "1": {
+        "time_ratio": 33.13272426603021,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 95.46271983741111,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 108.24960606972546,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 84.4802376784404,
+        "faster": "exact"
+      }
+    },
+    "fno, 16-bit / exact, plain, 16 rays": {
+      "1": {
+        "time_ratio": 0.9664012220193661,
+        "faster": "tie"
+      },
+      "8": {
+        "time_ratio": 1.8535761626998892,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 2.814601607363154,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 2.736102024496849,
+        "faster": "exact"
+      }
+    },
+    "fno, 16-bit / exact, tuned, 16 rays": {
+      "1": {
+        "time_ratio": 2.2843913660524526,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 2.799003442088766,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 3.6678906407428222,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 3.7911067556903344,
+        "faster": "exact"
+      }
+    },
+    "fno, 16-bit / exact, tuned, 4 rays": {
+      "1": {
+        "time_ratio": 6.28261652544269,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 9.238611213276846,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 14.161926195867009,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 12.375233204064374,
+        "faster": "exact"
+      }
+    },
+    "fno, 16-bit / exact, tuned, 1 ray": {
+      "1": {
+        "time_ratio": 11.26671610414656,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 37.237298253326806,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 84.45490469943975,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 65.16707147251277,
+        "faster": "exact"
+      }
+    },
+    "fno, 32-bit with TF32 / exact, plain, 16 rays": {
+      "1": {
+        "time_ratio": 0.8296706406351041,
+        "faster": "network"
+      },
+      "8": {
+        "time_ratio": 3.2959965859290468,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 4.4833989314342215,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 5.683170151799805,
+        "faster": "exact"
+      }
+    },
+    "fno, 32-bit with TF32 / exact, tuned, 16 rays": {
+      "1": {
+        "time_ratio": 1.9611858976892502,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 4.97713877356434,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 5.842609105425052,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 7.874525351512789,
+        "faster": "exact"
+      }
+    },
+    "fno, 32-bit with TF32 / exact, tuned, 4 rays": {
+      "1": {
+        "time_ratio": 5.393725047901764,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 16.42793624046863,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 22.55863302554002,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 25.704654043313255,
+        "faster": "exact"
+      }
+    },
+    "fno, 32-bit with TF32 / exact, tuned, 1 ray": {
+      "1": {
+        "time_ratio": 9.672652884739211,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 66.21470991157678,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 134.52881874766604,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 135.35882513039516,
+        "faster": "exact"
+      }
+    },
+    "fno, full 32-bit / exact, plain, 16 rays": {
+      "1": {
+        "time_ratio": 0.745622886009138,
+        "faster": "network"
+      },
+      "8": {
+        "time_ratio": 4.2310836348866045,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 5.470557159755953,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 5.442902870866528,
+        "faster": "exact"
+      }
+    },
+    "fno, full 32-bit / exact, tuned, 16 rays": {
+      "1": {
+        "time_ratio": 1.7625127579735758,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 6.389172398809335,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 7.129039276260371,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 7.541614186738151,
+        "faster": "exact"
+      }
+    },
+    "fno, full 32-bit / exact, tuned, 4 rays": {
+      "1": {
+        "time_ratio": 4.847326926595513,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 21.088605637136936,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 27.52561021213814,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 24.617938852785034,
+        "faster": "exact"
+      }
+    },
+    "fno, full 32-bit / exact, tuned, 1 ray": {
+      "1": {
+        "time_ratio": 8.69278844646478,
+        "faster": "exact"
+      },
+      "8": {
+        "time_ratio": 85.00008061041947,
+        "faster": "exact"
+      },
+      "32": {
+        "time_ratio": 164.14947762815487,
+        "faster": "exact"
+      },
+      "128": {
+        "time_ratio": 129.63626254723843,
+        "faster": "exact"
+      }
+    }
+  }
+}

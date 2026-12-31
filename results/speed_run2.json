@@ -1,0 +1,309 @@
+{
+  "gpu": "NVIDIA GeForce RTX 5050 Laptop GPU",
+  "torch": "2.16.0+cu132",
+  "passes": 3,
+  "blocks_per_pass": 3,
+  "error_pairs": 500,
+  "methods": {
+    "exact, plain, 16 rays": {
+      "error_mean": 0.0,
+      "error_median": 0.0,
+      "batches": {
+        "1": {
+          "peak_extra_mib": 3,
+          "ms_per_image": 3.5980222807013793,
+          "lowest": 3.393274370967359,
+          "highest": 4.075761899999861
+        },
+        "8": {
+          "peak_extra_mib": 24,
+          "ms_per_image": 0.782222609375216,
+          "lowest": 0.771949727272694,
+          "highest": 0.8046099101561843
+        },
+        "128": {
+          "peak_extra_mib": 368,
+          "ms_per_image": 0.6301027552083246,
+          "lowest": 0.589024333333299,
+          "highest": 0.6436837630207451
+        },
+        "32": {
+          "peak_extra_mib": 93,
+          "ms_per_image": 0.5824464829546502,
+          "lowest": 0.5712389971589908,
+          "highest": 0.6282953499999522
+        }
+      }
+    },
+    "exact, tuned, 16 rays": {
+      "error_mean": 3.143695494145504e-06,
+      "error_median": 2.8339584332570666e-06,
+      "batches": {
+        "128": {
+          "peak_extra_mib": 193,
+          "ms_per_image": 0.44338901171880885,
+          "lowest": 0.442500496093734,
+          "highest": 0.48081060351568006
+        },
+        "8": {
+          "peak_extra_mib": 14,
+          "ms_per_image": 0.498506867647062,
+          "lowest": 0.4863726322114668,
+          "highest": 0.5282263880208582
+        },
+        "1": {
+          "peak_extra_mib": 2,
+          "ms_per_image": 1.3298139612901094,
+          "lowest": 1.2398403742332431,
+          "highest": 1.3990506319443183
+        },
+        "32": {
+          "peak_extra_mib": 48,
+          "ms_per_image": 0.4685814709821656,
+          "lowest": 0.4652487120536516,
+          "highest": 0.4707046339285727
+        }
+      }
+    },
+    "exact, tuned, 4 rays": {
+      "error_mean": 0.0031988315749913454,
+      "error_median": 0.0027461221907287836,
+      "batches": {
+        "32": {
+          "peak_extra_mib": 48,
+          "ms_per_image": 0.12018784905661024,
+          "lowest": 0.11827627948114156,
+          "highest": 0.12366125471697734
+        },
+        "1": {
+          "peak_extra_mib": 2,
+          "ms_per_image": 0.5206454496125317,
+          "lowest": 0.4805604302600089,
+          "highest": 0.5527683907103965
+        },
+        "8": {
+          "peak_extra_mib": 14,
+          "ms_per_image": 0.14955826633521566,
+          "lowest": 0.14824526169591096,
+          "highest": 0.1673281958333443
+        },
+        "128": {
+          "peak_extra_mib": 193,
+          "ms_per_image": 0.13784242968750693,
+          "lowest": 0.12629272836539585,
+          "highest": 0.13808402799479294
+        }
+      }
+    },
+    "exact, tuned, 1 ray": {
+      "error_mean": 0.016132373362779617,
+      "error_median": 0.014334914274513721,
+      "batches": {
+        "1": {
+          "peak_extra_mib": 2,
+          "ms_per_image": 0.2863889333332846,
+          "lowest": 0.2768076923076775,
+          "highest": 0.33731270684035664
+        },
+        "128": {
+          "peak_extra_mib": 193,
+          "ms_per_image": 0.025730303022536698,
+          "lowest": 0.02542831829637072,
+          "highest": 0.03010001847957556
+        },
+        "8": {
+          "peak_extra_mib": 14,
+          "ms_per_image": 0.038008233497726474,
+          "lowest": 0.03595081663150373,
+          "highest": 0.041380755374202244
+        },
+        "32": {
+          "peak_extra_mib": 48,
+          "ms_per_image": 0.0203151129652116,
+          "lowest": 0.019073943087124644,
+          "highest": 0.02085697601744172
+        }
+      }
+    },
+    "unet, 16-bit": {
+      "error_mean": 0.18181190391381583,
+      "error_median": 0.15831044812997183,
+      "batches": {
+        "8": {
+          "peak_extra_mib": 129,
+          "ms_per_image": 0.7297928642858308,
+          "lowest": 0.7066741180555959,
+          "highest": 0.7485817977941084
+        },
+        "32": {
+          "peak_extra_mib": 463,
+          "ms_per_image": 0.8992580803570048,
+          "lowest": 0.7786476423610682,
+          "highest": 0.9358772455357719
+        },
+        "128": {
+          "peak_extra_mib": 1807,
+          "ms_per_image": 0.8409618164062493,
+          "lowest": 0.825909382812462,
+          "highest": 0.9481018320314227
+        },
+        "1": {
+          "peak_extra_mib": 31,
+          "ms_per_image": 3.5793264821423674,
+          "lowest": 3.265575483870788,
+          "highest": 3.903525518518757
+        }
+      }
+    },
+    "unet, 32-bit with TF32": {
+      "error_mean": 0.18148569266001383,
+      "error_median": 0.1569177806377411,
+      "batches": {
+        "8": {
+          "peak_extra_mib": 124,
+          "ms_per_image": 1.0817948750000046,
+          "lowest": 1.032253829999945,
+          "highest": 1.1003670652173179
+        },
+        "1": {
+          "peak_extra_mib": 20,
+          "ms_per_image": 3.640802785714722,
+          "lowest": 3.5532249152546207,
+          "highest": 3.718126796296996
+        },
+        "32": {
+          "peak_extra_mib": 488,
+          "ms_per_image": 1.0843825885415252,
+          "lowest": 1.0521347187501344,
+          "highest": 1.2299044270832244
+        },
+        "128": {
+          "peak_extra_mib": 1952,
+          "ms_per_image": 1.1044616367186233,
+          "lowest": 1.0755401718749447,
+          "highest": 1.239157734375107
+        }
+      }
+    },
+    "unet, full 32-bit": {
+      "error_mean": 0.18155286212762198,
+      "error_median": 0.15726097424825033,
+      "batches": {
+        "128": {
+          "peak_extra_mib": 2248,
+          "ms_per_image": 2.20436809375002,
+          "lowest": 2.0789318906251353,
+          "highest": 2.4045151953124844
+        },
+        "8": {
+          "peak_extra_mib": 338,
+          "ms_per_image": 3.6383914062501077,
+          "lowest": 3.3211543749995798,
+          "highest": 4.062571714285923
+        },
+        "32": {
+          "peak_extra_mib": 797,
+          "ms_per_image": 2.1722650208335637,
+          "lowest": 2.0007212968748966,
+          "highest": 2.4647511666664457
+        },
+        "1": {
+          "peak_extra_mib": 557,
+          "ms_per_image": 10.246541899999784,
+          "lowest": 9.368656545454067,
+          "highest": 10.374841950002178
+        }
+      }
+    },
+    "fno, 16-bit": {
+      "error_mean": 0.23070448140303293,
+      "error_median": 0.20093620320161185,
+      "batches": {
+        "8": {
+          "peak_extra_mib": 118,
+          "ms_per_image": 1.4223408055554405,
+          "lowest": 1.298618768749904,
+          "highest": 1.5078369117648214
+        },
+        "1": {
+          "peak_extra_mib": 42,
+          "ms_per_image": 3.131186077922252,
+          "lowest": 3.041557121212629,
+          "highest": 3.5191667000000444
+        },
+        "32": {
+          "peak_extra_mib": 464,
+          "ms_per_image": 1.6428756718749327,
+          "lowest": 1.6073333281250157,
+          "highest": 1.7932835624998589
+        },
+        "128": {
+          "peak_extra_mib": 1850,
+          "ms_per_image": 1.71062459374971,
+          "lowest": 1.5938802734374313,
+          "highest": 1.7860520625001541
+        }
+      }
+    },
+    "fno, 32-bit with TF32": {
+      "error_mean": 0.2306063175201416,
+      "error_median": 0.20136070251464844,
+      "batches": {
+        "32": {
+          "peak_extra_mib": 716,
+          "ms_per_image": 2.694204531249985,
+          "lowest": 2.468152520833655,
+          "highest": 2.703254968749865
+        },
+        "128": {
+          "peak_extra_mib": 2864,
+          "ms_per_image": 3.619198132812418,
+          "lowest": 3.4289292421876283,
+          "highest": 3.833087445312522
+        },
+        "8": {
+          "peak_extra_mib": 182,
+          "ms_per_image": 2.530629974999954,
+          "lowest": 2.3054213068182214,
+          "highest": 2.547560699999707
+        },
+        "1": {
+          "peak_extra_mib": 43,
+          "ms_per_image": 2.925422101449438,
+          "lowest": 2.8166214444445994,
+          "highest": 3.0770793783781794
+        }
+      }
+    },
+    "fno, full 32-bit": {
+      "error_mean": 0.23060113688309988,
+      "error_median": 0.2013899286588033,
+      "batches": {
+        "32": {
+          "peak_extra_mib": 620,
+          "ms_per_image": 3.2633101406247533,
+          "lowest": 2.9871844791665345,
+          "highest": 3.4428996718744997
+        },
+        "8": {
+          "peak_extra_mib": 156,
+          "ms_per_image": 3.229909171874823,
+          "lowest": 3.0117679444446015,
+          "highest": 3.6408101250007263
+        },
+        "128": {
+          "peak_extra_mib": 2480,
+          "ms_per_image": 3.3795324999998932,
+          "lowest": 3.330425499999734,
+          "highest": 3.627498312499977
+        },
+        "1": {
+          "peak_extra_mib": 43,
+          "ms_per_image": 2.4844220740739593,
+          "lowest": 2.32821873255806,
+          "highest": 2.730367108108106
+        }
+      }
+    }
+  }
+}
